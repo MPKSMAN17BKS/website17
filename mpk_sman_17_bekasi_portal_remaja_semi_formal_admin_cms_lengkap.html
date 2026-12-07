@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPK SMAN 17 BEKASI — Majelis Permusyawaratan Kelas</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Youthful Semi-Formal Typography: Bricolage Grotesque & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            warmCanvas: '#FFF8F1',
+            sandCard: '#FFF3E6',
+            inkBlack: '#111111',
+            charcoalBox: '#18181B',
+            mutedInk: '#52525B',
+            flameOrange: '#F97316',
+            emberOrange: '#EA580C',
+            lemonAccent: '#FACC15',
+            amberAccent: '#EAB308',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #FFF8F1;
+      --ink-dark: #111111;
+      --accent-orange: #F97316;
+      --accent-orange-deep: #EA580C;
+      --accent-yellow: #FACC15;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(at 8% 8%, rgba(249, 115, 22, 0.09) 0px, transparent 45%),
+        radial-gradient(at 92% 14%, rgba(250, 204, 21, 0.12) 0px, transparent 42%),
+        radial-gradient(at 72% 85%, rgba(17, 17, 17, 0.04) 0px, transparent 48%);
+    }
+
+    .font-display-semi {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    }
+
+    /* Youthful semi-formal card styling with crisp charcoal & orange hover depth */
+    .youth-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(17, 17, 17, 0.13);
+      border-radius: 1.5rem;
+      box-shadow: 0 12px 28px -14px rgba(17, 17, 17, 0.12);
+      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.3s ease,
+                  border-color 0.25s ease;
+    }
+
+    .youth-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 38px -15px rgba(234, 88, 12, 0.22);
+      border-color: #F97316;
+    }
+
+    /* Playful float & cute micro-interactions */
+    @keyframes softBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
+    }
+    .animate-soft-bob {
+      animation: softBob 5.2s ease-in-out infinite;
+    }
+
+    @keyframes mascotHop {
+      0% { transform: scale(1) translateY(0) rotate(0deg); }
+      25% { transform: scale(1.08, 0.92) translateY(3px) rotate(-4deg); }
+      55% { transform: scale(0.95, 1.06) translateY(-14px) rotate(5deg); }
+      80% { transform: scale(1.03, 0.98) translateY(-2px) rotate(-2deg); }
+      100% { transform: scale(1) translateY(0) rotate(0deg); }
+    }
+    .is-hopping {
+      animation: mascotHop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes cuteWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-6deg) scale(1.06); }
+      40% { transform: rotate(6deg) scale(1.06); }
+      60% { transform: rotate(-4deg) scale(1.03); }
+      80% { transform: rotate(3deg) scale(1.01); }
+    }
+    .animate-cute-wiggle {
+      animation: cuteWiggle 3.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .pill-pop {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+    .pill-pop:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    /* Continuous Marquee Band */
+    .marquee-band {
+      overflow: hidden;
+      user-select: none;
+    }
+    .marquee-inner {
+      display: flex;
+      width: max-content;
+      animation: marqueeFlow 28s linear infinite;
+    }
+    .marquee-band:hover .marquee-inner {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeFlow {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF8F1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(249, 115, 22, 0.4);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EA580C;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#FACC15] selection:text-[#111111]">
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[4px] bg-transparent z-50 pointer-events-none">
+    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#FACC15] transition-[width] duration-75"></div>
+  </div>
+
+  <!-- =========================================================================
+       PUBLIC VIEW: YOUTHFUL SEMI-FORMAL PORTAL FOR MPK SMAN 17 BEKASI
+  ========================================================================== -->
+  <div id="public-view">
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header id="site-header" class="sticky top-0 z-40 bg-[#FFF8F1]/92 backdrop-blur-md border-b border-[#111111]/12 transition-shadow duration-300">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-3">
+
+        <!-- Editable Logo 1 & Logo 2 + Brand Title -->
+        <a href="#beranda" class="flex items-center gap-2.5 group shrink-0">
+          <div id="hdr-logo-1" class="w-10 h-10 rounded-2xl border border-[#111111]/15 bg-white overflow-hidden flex items-center justify-center shadow-2xs group-hover:-rotate-6 transition-transform">
+            <!-- Rendered via JS -->
+          </div>
+          <div id="hdr-logo-2" class="w-10 h-10 rounded-2xl border border-[#111111] bg-[#F97316] overflow-hidden flex items-center justify-center shadow-2xs group-hover:rotate-6 transition-transform">
+            <!-- Rendered via JS -->
+          </div>
+          <div class="leading-tight">
+            <span id="hdr-brand-name" class="block font-display-semi font-extrabold text-base sm:text-lg tracking-tight text-[#111111] group-hover:text-[#EA580C] transition-colors">
+              MPK SMAN 17
+            </span>
+            <span id="hdr-brand-sub" class="block text-[11px] font-semibold tracking-wide text-[#52525B]">
+              Kota Bekasi
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-[#111111]/85">
+          <a href="#tentang" class="hover:text-[#EA580C] transition-colors py-1">Tentang</a>
+          <a href="#pilar" class="hover:text-[#EA580C] transition-colors py-1">Pilar</a>
+          <a href="#portal" class="hover:text-[#EA580C] transition-colors py-1">Portal</a>
+          <a href="#kolom-kustom" class="hover:text-[#EA580C] transition-colors py-1">Kolom</a>
+          <a href="#aspirasi" class="hover:text-[#EA580C] transition-colors py-1">Aspirasi</a>
+        </nav>
+
+        <!-- Right Status Pill + Instagram + Admin Button -->
+        <div class="flex items-center gap-2">
+          <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FACC15]/30 border border-[#111111]/15 text-[11px] font-extrabold text-[#111111] pill-pop">
+            <span class="w-2 h-2 rounded-full bg-[#F97316] animate-ping"></span>
+            <span id="hdr-status-pill">Aspirasi Aktif</span>
+          </span>
+
+          <a id="hdr-ig-link" href="https://instagram.com/mpksman17bks" target="_blank" rel="noopener"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#111111]/15 bg-white hover:border-[#F97316] text-xs font-bold text-[#111111] pill-pop">
+            <svg class="w-3.5 h-3.5 text-[#EA580C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            <span id="hdr-ig-text">@mpksman17bks</span>
+          </a>
+
+          <button type="button" onclick="handleAdminAccess()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-extrabold shadow-xs pill-pop active:scale-[0.98] cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-[#FACC15]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <span id="hdr-admin-label">Admin</span>
+          </button>
+
+          <!-- Mobile Drawer Toggle -->
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi"
+            class="md:hidden w-10 h-10 rounded-full border border-[#111111]/15 bg-white flex items-center justify-center text-[#111111]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="hidden md:hidden bg-[#FFF8F1] border-t border-[#111111]/12 px-5 py-4 space-y-2.5">
+        <a href="#tentang" onclick="closeMobileMenu()" class="block py-2 text-sm font-bold text-[#111111] hover:text-[#EA580C]">Tentang</a>
+        <a href="#pilar" onclick="closeMobileMenu()" class="block py-2 text-sm font-bold text-[#111111] hover:text-[#EA580C]">Pilar</a>
+        <a href="#portal" onclick="closeMobileMenu()" class="block py-2 text-sm font-bold text-[#111111] hover:text-[#EA580C]">Portal</a>
+        <a href="#kolom-kustom" onclick="closeMobileMenu()" class="block py-2 text-sm font-bold text-[#111111] hover:text-[#EA580C]">Kolom</a>
+        <a href="#aspirasi" onclick="closeMobileMenu()" class="block py-2 text-sm font-bold text-[#111111] hover:text-[#EA580C]">Aspirasi</a>
+        <div class="pt-2.5 border-t border-[#111111]/12 flex items-center justify-between text-xs font-bold">
+          <a id="mob-ig-link" href="https://instagram.com/mpksman17bks" target="_blank" rel="noopener" class="text-[#EA580C] hover:underline">
+            Instagram @mpksman17bks ↗
+          </a>
+          <button type="button" onclick="closeMobileMenu(); handleAdminAccess();" class="text-[#111111] underline">
+            Panel Admin
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         1. HERO SECTION: SEMI-FORMAL + EDITABLE MASCOTS & SPEECH BUBBLE
+    ======================================================================== -->
+    <section id="beranda" class="relative pt-10 sm:pt-16 pb-16 sm:pb-24 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Badge, Display Headline, Mission & Actions -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#111111]/15 text-[#111111] text-xs font-bold pill-pop">
+              <span class="animate-cute-wiggle inline-block">🧡</span>
+              <span id="hero-badge">Majelis Permusyawaratan Kelas • SMAN 17 Kota Bekasi</span>
+            </div>
+
+            <h1 class="hero-stagger font-display-semi font-extrabold text-4xl sm:text-6xl lg:text-[3.8rem] leading-[1.06] tracking-tight text-[#111111]">
+              <span id="hero-title-top">Ruang Suara &amp; Aksi</span>
+              <span class="block mt-1">
+                <span id="hero-title-accent" class="text-[#F97316]">MPK SMAN 17</span>
+                <span id="hero-title-end" class="inline-block px-3.5 py-0.5 rounded-2xl bg-[#FACC15] text-[#111111] border border-[#111111]/15 pill-pop">BEKASI</span>
+              </span>
+            </h1>
+
+            <p id="hero-mission" class="hero-stagger text-base sm:text-lg text-[#52525B] leading-relaxed max-w-xl font-medium">
+              Wadah aspirasi, legislasi kesiswaan, dan pengawasan program kerja yang terbuka, seru, serta berintegritas—menghubungkan ide tiap kelas dengan kebijakan sekolah.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="hero-stagger flex flex-wrap items-center gap-3.5 pt-1">
+              <a id="hero-cta-primary" href="#aspirasi"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-extrabold shadow-sm pill-pop active:scale-[0.98]">
+                <span>Kirim Aspirasi</span>
+                <span class="animate-cute-wiggle inline-block" aria-hidden="true">💬</span>
+              </a>
+
+              <a id="hero-cta-secondary" href="#portal"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#111111] hover:bg-[#27272A] text-white text-sm font-bold pill-pop">
+                <span>Jelajahi Portal</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <!-- Youthful Quick Highlights -->
+            <div class="hero-stagger flex flex-wrap items-center gap-3 pt-2 text-xs font-bold text-[#111111]">
+              <span id="hl-1" class="px-3.5 py-1.5 rounded-xl bg-white border border-[#111111]/12 pill-pop">🗳️ Demokrasi Aktif</span>
+              <span id="hl-2" class="px-3.5 py-1.5 rounded-xl bg-[#FACC15]/25 border border-[#111111]/12 pill-pop">📋 Legislasi &amp; Seleksi</span>
+              <span id="hl-3" class="px-3.5 py-1.5 rounded-xl bg-white border border-[#111111]/12 pill-pop">🔍 Kawal Proker</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Mascot Stage (Momo & Pip — Editable Names, Roles, Quotes & Photos) -->
+          <div class="lg:col-span-5 hero-stagger">
+            <div class="relative max-w-md mx-auto animate-soft-bob">
+              <div class="youth-card p-5 sm:p-6 bg-white relative overflow-hidden">
+
+                <!-- Top Cheerful Speech Bubble -->
+                <div class="mb-4 flex items-center justify-between gap-2">
+                  <div id="mascot-speech-bubble"
+                    class="px-4 py-2 rounded-2xl rounded-bl-sm bg-[#FFF8F1] border border-[#111111]/12 text-xs sm:text-sm font-bold text-[#111111] transition-all">
+                    Halo! Momo &amp; Pip siap dengar suaramu 🎉
+                  </div>
+                  <button type="button" onclick="triggerMascotCheer()"
+                    class="px-3 py-1.5 rounded-full bg-[#FACC15] hover:bg-[#F97316] hover:text-white text-[#111111] text-[11px] font-extrabold shrink-0 pill-pop active:scale-95 cursor-pointer">
+                    Sapa!
+                  </button>
+                </div>
+
+                <!-- Interactive Mascot Stage -->
+                <div id="hero-artwork-stage" onclick="triggerMascotCheer()" title="Klik maskot untuk menyapa!"
+                  class="rounded-2xl bg-gradient-to-br from-[#FFF8F1] via-[#FFEDD5]/65 to-[#FEF9C3]/65 border border-[#111111]/12 aspect-[4/3.6] overflow-hidden flex items-center justify-center cursor-pointer select-none">
+                  <!-- Rendered via JS -->
+                </div>
+
+                <!-- Two Editable Mascot Mood Pills -->
+                <div class="mt-4 grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="selectMascotMood(0)"
+                    class="p-2.5 rounded-2xl bg-[#FFF8F1] hover:bg-[#FFEDD5] border border-[#111111]/12 text-left pill-pop cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#F97316] animate-cute-wiggle shrink-0"></span>
+                      <span id="pill-mascot-1-name" class="font-display-semi font-bold text-xs text-[#111111] truncate">Momo</span>
+                    </div>
+                    <p id="pill-mascot-1-role" class="text-[11px] text-[#52525B] mt-0.5 truncate">Maskot Aspirasi &amp; Ide</p>
+                  </button>
+
+                  <button type="button" onclick="selectMascotMood(1)"
+                    class="p-2.5 rounded-2xl bg-[#FFF8F1] hover:bg-[#FEF9C3] border border-[#111111]/12 text-left pill-pop cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#111111] animate-cute-wiggle shrink-0"></span>
+                      <span id="pill-mascot-2-name" class="font-display-semi font-bold text-xs text-[#111111] truncate">Pip</span>
+                    </div>
+                    <p id="pill-mascot-2-role" class="text-[11px] text-[#52525B] mt-0.5 truncate">Maskot Kawal &amp; Musyawarah</p>
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. CONTINUOUS MARQUEE BAND: MPK KEYWORDS & MASCOT SLOGANS
+    ======================================================================== -->
+    <div class="marquee-band bg-[#111111] text-white py-3.5 border-y border-[#111111]">
+      <div id="marquee-stream" class="marquee-inner items-center gap-8 text-xs sm:text-sm font-extrabold tracking-wider uppercase">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         3. TENTANG MPK SECTION: EDITABLE PHOTO, NARRATIVE & QUICK STATS
+    ======================================================================== -->
+    <section id="tentang" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Left: Editable Photo Frame -->
+          <div class="lg:col-span-6 reveal-section">
+            <div class="youth-card p-3.5 bg-white">
+              <div class="rounded-2xl overflow-hidden bg-[#FFF8F1] aspect-[16/11] border border-[#111111]/10">
+                <div id="tentang-photo-container" class="w-full h-full flex items-center justify-center">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+              <div class="px-2.5 pt-3.5 pb-1 flex items-center justify-between text-xs gap-2">
+                <span id="tentang-photo-caption" class="font-bold text-[#111111]">Kegiatan &amp; Forum Perwakilan Kelas</span>
+                <span id="tentang-photo-badge" class="px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#111111] font-extrabold shrink-0">MPK 17</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Narrative & Quick Stats -->
+          <div class="lg:col-span-6 space-y-5 reveal-section">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F97316]/15 text-[#EA580C] text-xs font-extrabold pill-pop">
+              <span class="animate-cute-wiggle inline-block">🏛️</span>
+              <span id="tentang-kicker">Tentang MPK</span>
+            </span>
+
+            <h2 id="tentang-heading" class="font-display-semi font-extrabold text-3xl sm:text-5xl text-[#111111] leading-[1.1]">
+              Jembatan Aspirasi &amp; Demokrasi Siswa SMAN 17 Bekasi
+            </h2>
+
+            <p id="tentang-narrative" class="text-base text-[#52525B] leading-relaxed">
+              Majelis Permusyawaratan Kelas (MPK) SMAN 17 Kota Bekasi hadir sebagai rumah musyawarah bagi seluruh perwakilan kelas—menyalurkan suara siswa, menyusun aturan dasar organisasi, menyeleksi pengurus OSIS, serta mengawal program kerja agar berjalan transparan dan berdampak.
+            </p>
+
+            <!-- Quick Stats Grid -->
+            <div class="grid grid-cols-3 gap-3.5 pt-2">
+              <div class="p-4 rounded-2xl bg-white border border-[#111111]/12 text-center pill-pop">
+                <div id="stat-1-num" class="font-display-semi font-extrabold text-2xl sm:text-3xl text-[#F97316]">4</div>
+                <div id="stat-1-lbl" class="text-xs font-bold text-[#52525B] mt-0.5">Pilar Utama</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-[#111111]/12 text-center pill-pop">
+                <div id="stat-2-num" class="font-display-semi font-extrabold text-2xl sm:text-3xl text-[#111111]">100%</div>
+                <div id="stat-2-lbl" class="text-xs font-bold text-[#52525B] mt-0.5">Terbuka</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#FACC15]/25 border border-[#111111]/15 text-center pill-pop">
+                <div id="stat-3-num" class="font-display-semi font-extrabold text-2xl sm:text-3xl text-[#111111]">#17</div>
+                <div id="stat-3-lbl" class="text-xs font-bold text-[#52525B] mt-0.5">Bekasi</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. PILAR & FUNGSI MPK (Dynamic Cards + Optional Per-Card Photo)
+    ======================================================================== -->
+    <section id="pilar" class="py-20 sm:py-28 bg-[#FFF2E2]/85 border-y border-[#111111]/12">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12 reveal-section">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#111111]/15 text-[#EA580C] text-xs font-extrabold pill-pop">
+              <span class="animate-cute-wiggle inline-block">⚡</span>
+              <span id="pilar-kicker">Pilar &amp; Fungsi MPK</span>
+            </span>
+            <h2 id="pilar-title" class="font-display-semi font-extrabold text-3xl sm:text-5xl text-[#111111] leading-[1.1]">
+              Empat Gerak Utama MPK
+            </h2>
+          </div>
+          <p id="pilar-subtitle" class="text-sm sm:text-base text-[#52525B] max-w-md">
+            Dirancang agar suara siswa tersalurkan dengan rapi dan tata kelola organisasi tetap akuntabel.
+          </p>
+        </div>
+
+        <div id="pillars-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. PORTAL TAUTAN & INFORMASI (Dynamic Cards)
+    ======================================================================== -->
+    <section id="portal" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="space-y-2 max-w-2xl mb-10 reveal-section">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FACC15] text-[#111111] text-xs font-extrabold pill-pop">
+            <span class="animate-cute-wiggle inline-block">🔗</span>
+            <span id="portal-kicker">Portal Tautan &amp; Informasi</span>
+          </span>
+          <h2 id="portal-title" class="font-display-semi font-extrabold text-3xl sm:text-4xl text-[#111111]">
+            Kanal Resmi &amp; Jejaring MPK
+          </h2>
+          <p id="portal-subtitle" class="text-sm sm:text-base text-[#52525B]">
+            Kunjungi kanal publikasi, informasi kegiatan, serta rubrik kesiswaan MPK SMAN 17 Kota Bekasi.
+          </p>
+        </div>
+
+        <div id="portals-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. CUSTOM COLUMNS / EXTRA BLOCKS SECTION (Add / Remove Columns in Admin)
+    ======================================================================== -->
+    <section id="kolom-kustom" class="py-16 sm:py-22 bg-[#FFF2E2]/65 border-t border-[#111111]/12">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal-section">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#111111]/15 text-[#EA580C] text-xs font-extrabold pill-pop">
+              <span class="animate-cute-wiggle inline-block">🧩</span>
+              <span id="custom-col-kicker">Kolom &amp; Rubrik Tambahan</span>
+            </span>
+            <h2 id="custom-col-title" class="font-display-semi font-extrabold text-3xl sm:text-4xl text-[#111111]">
+              Sorotan Komisi &amp; Agenda
+            </h2>
+          </div>
+          <p id="custom-col-subtitle" class="text-sm text-[#52525B] max-w-md">
+            Kolom fleksibel yang dapat ditambah, diubah, atau dihapus langsung dari panel Admin.
+          </p>
+        </div>
+
+        <div id="custom-columns-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. KOTAK ASPIRASI SISWA: FORM + LIVE STATUS FILTER + FEED
+    ======================================================================== -->
+    <section id="aspirasi" class="py-20 sm:py-28 bg-[#111111] text-white">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left 5 Cols: Aspirasi Form -->
+          <div class="lg:col-span-5 space-y-5 reveal-section">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F97316]/25 border border-[#F97316]/45 text-[#FACC15] text-xs font-extrabold pill-pop">
+              <span class="animate-cute-wiggle inline-block">💌</span>
+              <span>Kotak Aspirasi Siswa</span>
+            </span>
+
+            <h2 class="font-display-semi font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+              Punya Ide, Masukan, atau Evaluasi?
+            </h2>
+
+            <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">
+              Tulis aspirasimu di sini—boleh pakai nama asli atau anonim. Setiap pesan akan dibaca dan dibahas bersama MPK.
+            </p>
+
+            <form id="aspirasi-form" onsubmit="handleAspirasiSubmit(event)"
+              class="bg-[#18181B] border border-white/14 rounded-3xl p-6 space-y-4 shadow-xl">
+
+              <div class="flex items-center justify-between pb-2.5 border-b border-white/12">
+                <label for="asp-anon-toggle" class="text-xs font-bold text-neutral-200 cursor-pointer">
+                  Kirim sebagai Anonim
+                </label>
+                <input type="checkbox" id="asp-anon-toggle" onchange="toggleAnonInput()"
+                  class="w-4 h-4 accent-[#F97316] rounded cursor-pointer" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">
+                    Nama
+                  </label>
+                  <input type="text" id="asp-nama" placeholder="Nama kamu (opsional)"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-white/15 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#FACC15]" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">
+                    Kelas
+                  </label>
+                  <input type="text" id="asp-kelas" placeholder="Contoh: XI MIPA 2"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-white/15 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#FACC15]" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">
+                  Kategori
+                </label>
+                <select id="asp-kategori"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FACC15]">
+                  <option value="Aspirasi Kelas">Aspirasi Kelas</option>
+                  <option value="Fasilitas Sekolah">Fasilitas Sekolah</option>
+                  <option value="Program Kerja & Event">Program Kerja &amp; Event</option>
+                  <option value="Kebijakan & Aturan">Kebijakan &amp; Aturan</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">
+                  Isi Aspirasi
+                </label>
+                <textarea id="asp-pesan" rows="4" required placeholder="Ceritakan ide, kritik, atau masukanmu secara jelas..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-white/15 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#FACC15]"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full py-3.5 px-5 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white font-extrabold text-sm shadow-md pill-pop active:scale-[0.98] cursor-pointer">
+                Kirim Aspirasi ✨
+              </button>
+            </form>
+          </div>
+
+          <!-- Right 7 Cols: Filter Tabs & Real-Time Aspirasi Feed -->
+          <div class="lg:col-span-7 space-y-5 reveal-section">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-white/12">
+              <div>
+                <h3 class="font-display-semi font-bold text-xl sm:text-2xl text-white">
+                  Pantauan Aspirasi Masuk
+                </h3>
+                <p id="asp-count-label" class="text-xs text-neutral-400 mt-0.5">
+                  Memuat data aspirasi...
+                </p>
+              </div>
+
+              <!-- Live Status Filter Tabs -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="setAspFilter('Semua')" data-filter="Semua"
+                  class="asp-tab-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#FACC15] text-[#111111] pill-pop cursor-pointer">
+                  Semua
+                </button>
+                <button type="button" onclick="setAspFilter('Menunggu')" data-filter="Menunggu"
+                  class="asp-tab-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/18 text-neutral-200 pill-pop cursor-pointer">
+                  Menunggu
+                </button>
+                <button type="button" onclick="setAspFilter('Diproses')" data-filter="Diproses"
+                  class="asp-tab-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/18 text-neutral-200 pill-pop cursor-pointer">
+                  Diproses
+                </button>
+                <button type="button" onclick="setAspFilter('Ditindaklanjuti')" data-filter="Ditindaklanjuti"
+                  class="asp-tab-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/18 text-neutral-200 pill-pop cursor-pointer">
+                  Ditindaklanjuti
+                </button>
+              </div>
+            </div>
+
+            <div id="aspirasi-feed" class="space-y-3.5 max-h-[560px] overflow-y-auto pr-1">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. FOOTER WITH EDITABLE INFO, QUICK LINKS & ADMIN ACCESS
+    ======================================================================== -->
+    <footer class="bg-[#0B0B0D] text-neutral-300 border-t border-white/10 pt-14 pb-10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+          <div class="md:col-span-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <div id="ftr-logo-1" class="w-10 h-10 rounded-2xl bg-white p-0.5 overflow-hidden flex items-center justify-center"></div>
+              <div id="ftr-logo-2" class="w-10 h-10 rounded-2xl bg-[#F97316] p-0.5 overflow-hidden flex items-center justify-center"></div>
+              <div>
+                <p id="ftr-org-title" class="font-display-semi font-extrabold text-lg text-white">MPK SMAN 17 Kota Bekasi</p>
+                <p id="ftr-org-sub" class="text-xs text-neutral-400">Majelis Permusyawaratan Kelas</p>
+              </div>
+            </div>
+            <p id="ftr-address" class="text-sm text-neutral-400 leading-relaxed max-w-md">
+              Jl. H. Ilyas No. 17, Jaka Mulya, Kec. Bekasi Selatan, Kota Bekasi, Jawa Barat.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 space-y-2.5">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#FACC15]">Tautan Cepat</p>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#tentang" class="hover:text-[#F97316] transition-colors">Tentang MPK</a></li>
+              <li><a href="#pilar" class="hover:text-[#F97316] transition-colors">Pilar &amp; Fungsi</a></li>
+              <li><a href="#portal" class="hover:text-[#F97316] transition-colors">Portal Tautan</a></li>
+              <li><a href="#kolom-kustom" class="hover:text-[#F97316] transition-colors">Kolom Tambahan</a></li>
+              <li><a href="#aspirasi" class="hover:text-[#F97316] transition-colors">Kotak Aspirasi</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 space-y-3">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#FACC15]">Akses Pengurus</p>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+              Kelola nama maskot, teks, logo, foto, tambah/hapus kolom &amp; kartu, status aspirasi, serta tanggapan resmi.
+            </p>
+            <button type="button" onclick="handleAdminAccess()"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-extrabold pill-pop cursor-pointer">
+              <span>Buka Panel Admin</span>
+              <span>→</span>
+            </button>
+          </div>
+
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-neutral-400">
+          <p id="ftr-credit">© 2026 MPK SMAN 17 Kota Bekasi. Dari Siswa, Oleh Siswa, Untuk Bersama.</p>
+          <p id="ftr-tag" class="text-[#FACC15] font-bold">Momo &amp; Pip • Suara Kita Berarti</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =========================================================================
+       ADMIN CMS WORKSPACE (Password-Protected Full Customizer)
+  ========================================================================== -->
+  <div id="admin-view" class="hidden min-h-screen bg-[#FFF8F1] pb-24">
+
+    <!-- Top Admin Bar -->
+    <div class="sticky top-0 z-40 bg-[#111111] text-white border-b border-white/10 px-4 sm:px-6 py-3.5">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-3 py-1 rounded-full bg-[#F97316] text-white text-xs font-extrabold">
+            Mode Admin
+          </span>
+          <span id="admin-email-indicator" class="text-xs text-neutral-300 hidden sm:inline">
+            admin@mpk17bekasi.id
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exitAdminToSite()"
+            class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition cursor-pointer">
+            Lihat Situs
+          </button>
+
+          <button type="button" onclick="exportStandaloneHtml()"
+            class="px-3.5 py-2 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-xs font-extrabold text-[#111111] transition cursor-pointer">
+            Ekspor HTML
+          </button>
+
+          <button type="button" onclick="saveAllAdminChanges()"
+            class="px-4 py-2 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-extrabold transition cursor-pointer">
+            Simpan Perubahan
+          </button>
+
+          <button type="button" onclick="resetAllPortalData()"
+            class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-rose-500/25 text-xs font-bold text-neutral-200 hover:text-rose-200 transition cursor-pointer">
+            Reset Bawaan
+          </button>
+
+          <button type="button" onclick="lockAndResetAdminSession()"
+            class="px-3 py-2 rounded-full border border-white/20 hover:bg-white/10 text-xs font-bold text-neutral-200 transition cursor-pointer">
+            Kunci &amp; Keluar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Panels -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+
+      <!-- 1. IDENTITAS MASKOT (Nama, Peran, Kutipan & Foto/Gambar Maskot) -->
+      <div class="youth-card p-6 sm:p-7 space-y-5">
+        <div class="border-b border-[#111111]/12 pb-3">
+          <h2 class="font-display-semi font-extrabold text-2xl text-[#111111]">Identitas &amp; Foto Maskot</h2>
+          <p class="text-xs text-[#52525B] mt-0.5">Ubah nama maskot (bawaan Momo &amp; Pip), peran/subjudul, foto/gambar masing-masing maskot, serta kutipan interaktif.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Mascot 1 -->
+          <div class="p-4 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-3">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#EA580C]">Maskot 1</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-[#52525B] mb-1">Nama Maskot 1</label>
+                <input type="text" id="adm-m1-name" oninput="syncMascotEditorLive()" placeholder="Contoh: Momo"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#52525B] mb-1">Peran / Subjudul</label>
+                <input type="text" id="adm-m1-role" oninput="syncMascotEditorLive()" placeholder="Maskot Aspirasi & Ide"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#52525B] mb-1">Pesan Saat Tombol Maskot 1 Diklik</label>
+              <input type="text" id="adm-m1-quote" oninput="syncMascotEditorLive()"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+            </div>
+            <div class="flex items-center gap-3 pt-1">
+              <div id="adm-prev-m1Img" class="w-14 h-14 rounded-2xl border border-[#111111]/15 bg-white overflow-hidden flex items-center justify-center shrink-0"></div>
+              <div class="flex-1 space-y-1.5">
+                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'm1Img')"
+                  class="block w-full text-xs text-[#111111] file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border file:border-[#111111]/15 file:bg-white file:text-[11px] file:font-bold cursor-pointer" />
+                <input type="url" id="adm-url-m1Img" placeholder="URL foto/gambar Maskot 1..."
+                  onchange="applyMediaUrl('m1Img', this.value)"
+                  class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+              </div>
+            </div>
+            <button type="button" onclick="resetSingleMedia('m1Img')" class="text-xs font-bold text-[#EA580C] hover:underline cursor-pointer">
+              Pakai karakter bawaan Maskot 1
+            </button>
+          </div>
+
+          <!-- Mascot 2 -->
+          <div class="p-4 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-3">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111]">Maskot 2</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-[#52525B] mb-1">Nama Maskot 2</label>
+                <input type="text" id="adm-m2-name" oninput="syncMascotEditorLive()" placeholder="Contoh: Pip"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#52525B] mb-1">Peran / Subjudul</label>
+                <input type="text" id="adm-m2-role" oninput="syncMascotEditorLive()" placeholder="Maskot Kawal & Musyawarah"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#52525B] mb-1">Pesan Saat Tombol Maskot 2 Diklik</label>
+              <input type="text" id="adm-m2-quote" oninput="syncMascotEditorLive()"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+            </div>
+            <div class="flex items-center gap-3 pt-1">
+              <div id="adm-prev-m2Img" class="w-14 h-14 rounded-2xl border border-[#111111]/15 bg-white overflow-hidden flex items-center justify-center shrink-0"></div>
+              <div class="flex-1 space-y-1.5">
+                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'm2Img')"
+                  class="block w-full text-xs text-[#111111] file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border file:border-[#111111]/15 file:bg-white file:text-[11px] file:font-bold cursor-pointer" />
+                <input type="url" id="adm-url-m2Img" placeholder="URL foto/gambar Maskot 2..."
+                  onchange="applyMediaUrl('m2Img', this.value)"
+                  class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+              </div>
+            </div>
+            <button type="button" onclick="resetSingleMedia('m2Img')" class="text-xs font-bold text-[#EA580C] hover:underline cursor-pointer">
+              Pakai karakter bawaan Maskot 2
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Gelembung Sapaan Awal</label>
+            <input type="text" id="adm-mascot-greet" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">
+              Daftar Kutipan Saat Klik "Sapa!" (1 baris = 1 kutipan)
+            </label>
+            <textarea id="adm-mascot-quotes" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-[#111111]/15 text-xs"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. LOGO & FOTO SITUS (Upload File / URL) -->
+      <div class="youth-card p-6 sm:p-7 space-y-5">
+        <div class="border-b border-[#111111]/12 pb-3">
+          <h2 class="font-display-semi font-extrabold text-2xl text-[#111111]">Logo &amp; Foto Situs</h2>
+          <p class="text-xs text-[#52525B] mt-0.5">Unggah gambar dari perangkat atau tempel URL gambar untuk mengganti logo dan foto utama.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Logo 1 -->
+          <div class="p-4 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-3">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111]">Logo 1</label>
+            <div class="flex items-center gap-3">
+              <div id="adm-prev-logo1" class="w-14 h-14 rounded-2xl border border-[#111111]/15 bg-white overflow-hidden flex items-center justify-center shrink-0"></div>
+              <div class="flex-1 space-y-1.5">
+                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'logo1')"
+                  class="block w-full text-xs text-[#111111] file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border file:border-[#111111]/15 file:bg-white file:text-[11px] file:font-bold cursor-pointer" />
+                <input type="url" id="adm-url-logo1" placeholder="URL Logo 1..."
+                  onchange="applyMediaUrl('logo1', this.value)"
+                  class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+              </div>
+            </div>
+            <button type="button" onclick="resetSingleMedia('logo1')" class="text-xs font-bold text-[#EA580C] hover:underline cursor-pointer">
+              Pakai Logo 1 bawaan
+            </button>
+          </div>
+
+          <!-- Logo 2 -->
+          <div class="p-4 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-3">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111]">Logo 2</label>
+            <div class="flex items-center gap-3">
+              <div id="adm-prev-logo2" class="w-14 h-14 rounded-2xl border border-[#111111]/15 bg-white overflow-hidden flex items-center justify-center shrink-0"></div>
+              <div class="flex-1 space-y-1.5">
+                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'logo2')"
+                  class="block w-full text-xs text-[#111111] file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border file:border-[#111111]/15 file:bg-white file:text-[11px] file:font-bold cursor-pointer" />
+                <input type="url" id="adm-url-logo2" placeholder="URL Logo 2..."
+                  onchange="applyMediaUrl('logo2', this.value)"
+                  class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+              </div>
+            </div>
+            <button type="button" onclick="resetSingleMedia('logo2')" class="text-xs font-bold text-[#EA580C] hover:underline cursor-pointer">
+              Pakai Logo 2 bawaan
+            </button>
+          </div>
+
+          <!-- Tentang Photo -->
+          <div class="p-4 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-3">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111]">Foto Bagian Tentang</label>
+            <div class="flex items-center gap-3">
+              <div id="adm-prev-tentangImg" class="w-14 h-14 rounded-2xl border border-[#111111]/15 bg-white overflow-hidden flex items-center justify-center shrink-0"></div>
+              <div class="flex-1 space-y-1.5">
+                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'tentangImg')"
+                  class="block w-full text-xs text-[#111111] file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border file:border-[#111111]/15 file:bg-white file:text-[11px] file:font-bold cursor-pointer" />
+                <input type="url" id="adm-url-tentangImg" placeholder="URL Foto Tentang..."
+                  onchange="applyMediaUrl('tentangImg', this.value)"
+                  class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+              </div>
+            </div>
+            <button type="button" onclick="resetSingleMedia('tentangImg')" class="text-xs font-bold text-[#EA580C] hover:underline cursor-pointer">
+              Pakai ilustrasi bawaan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. EDIT SEMUA TEKS BRAND, HERO, STATISTIK & PITA BERJALAN -->
+      <div class="youth-card p-6 sm:p-7 space-y-5">
+        <h2 class="font-display-semi font-extrabold text-2xl text-[#111111] border-b border-[#111111]/12 pb-3">
+          Semua Teks Brand, Hero, Statistik &amp; Pita Berjalan
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Nama Brand Header</label>
+            <input type="text" id="adm-brand-name" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Subjudul Brand Header</label>
+            <input type="text" id="adm-brand-sub" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Pill Status Header</label>
+            <input type="text" id="adm-status-pill" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-medium" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Badge Hero</label>
+            <input type="text" id="adm-hero-badge" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Username Instagram</label>
+            <input type="text" id="adm-hero-ig" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Judul Utama Baris 1</label>
+            <input type="text" id="adm-hero-top" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-bold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Sorotan Oranye</label>
+              <input type="text" id="adm-hero-accent" class="w-full px-3 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Tag Kuning</label>
+              <input type="text" id="adm-hero-end" class="w-full px-3 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Label Tombol Utama</label>
+            <input type="text" id="adm-cta-primary" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Label Tombol Kedua</label>
+            <input type="text" id="adm-cta-secondary" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-[#52525B] mb-1">Highlight 1</label>
+            <input type="text" id="adm-hl-1" class="w-full px-3 py-2 rounded-xl border border-[#111111]/15 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-[#52525B] mb-1">Highlight 2</label>
+            <input type="text" id="adm-hl-2" class="w-full px-3 py-2 rounded-xl border border-[#111111]/15 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-[#52525B] mb-1">Highlight 3</label>
+            <input type="text" id="adm-hl-3" class="w-full px-3 py-2 rounded-xl border border-[#111111]/15 text-xs font-bold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Ringkasan Misi Hero</label>
+          <textarea id="adm-hero-mission" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+          <div class="p-3.5 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-2">
+            <label class="block text-[11px] font-bold uppercase text-[#52525B]">Statistik 1</label>
+            <input type="text" id="adm-stat1-num" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#111111]/15 text-sm font-extrabold" />
+            <input type="text" id="adm-stat1-lbl" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#111111]/15 text-xs" />
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-2">
+            <label class="block text-[11px] font-bold uppercase text-[#52525B]">Statistik 2</label>
+            <input type="text" id="adm-stat2-num" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#111111]/15 text-sm font-extrabold" />
+            <input type="text" id="adm-stat2-lbl" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#111111]/15 text-xs" />
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-2">
+            <label class="block text-[11px] font-bold uppercase text-[#52525B]">Statistik 3</label>
+            <input type="text" id="adm-stat3-num" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#111111]/15 text-sm font-extrabold" />
+            <input type="text" id="adm-stat3-lbl" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#111111]/15 text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">
+            Kata Kunci Pita Berjalan (1 baris = 1 item)
+          </label>
+          <textarea id="adm-marquee-list" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm"></textarea>
+        </div>
+      </div>
+
+      <!-- 4. EDIT TENTANG MPK -->
+      <div class="youth-card p-6 sm:p-7 space-y-4">
+        <h2 class="font-display-semi font-extrabold text-2xl text-[#111111] border-b border-[#111111]/12 pb-3">
+          Tentang MPK
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Kicker</label>
+            <input type="text" id="adm-tentang-kicker" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Keterangan Foto</label>
+            <input type="text" id="adm-tentang-cap" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Badge Foto</label>
+            <input type="text" id="adm-tentang-badge" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Judul Bagian Tentang</label>
+          <input type="text" id="adm-tentang-heading" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Narasi Tentang MPK</label>
+          <textarea id="adm-tentang-narrative" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm"></textarea>
+        </div>
+      </div>
+
+      <!-- 5. TAMBAH / HAPUS / EDIT KARTU PILAR & FUNGSI MPK (+ Foto Opsional per Kartu) -->
+      <div class="youth-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#111111]/12 pb-3">
+          <div>
+            <h2 class="font-display-semi font-extrabold text-2xl text-[#111111]">Pilar &amp; Fungsi MPK</h2>
+            <p class="text-xs text-[#52525B]">Tambah, ubah teks/foto, atau hapus kartu kolom pilar.</p>
+          </div>
+          <button type="button" onclick="addPilarItem()"
+            class="px-4 py-2 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-extrabold transition cursor-pointer">
+            + Tambah Kartu Pilar
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" id="adm-pilar-kicker" placeholder="Kicker Pilar" class="px-3.5 py-2 rounded-xl border border-[#111111]/15 text-xs font-bold" />
+          <input type="text" id="adm-pilar-title" placeholder="Judul Bagian Pilar" class="px-3.5 py-2 rounded-xl border border-[#111111]/15 text-xs font-bold" />
+          <input type="text" id="adm-pilar-sub" placeholder="Subjudul Bagian Pilar" class="px-3.5 py-2 rounded-xl border border-[#111111]/15 text-xs" />
+        </div>
+
+        <div id="admin-pillars-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- 6. TAMBAH / HAPUS / EDIT KARTU PORTAL TAUTAN -->
+      <div class="youth-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#111111]/12 pb-3">
+          <div>
+            <h2 class="font-display-semi font-extrabold text-2xl text-[#111111]">Portal Tautan &amp; Informasi</h2>
+            <p class="text-xs text-[#52525B]">Tambah, ubah, atau hapus kartu kolom portal tautan.</p>
+          </div>
+          <button type="button" onclick="addPortalItem()"
+            class="px-4 py-2 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-extrabold transition cursor-pointer">
+            + Tambah Kartu Portal
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" id="adm-portal-kicker" placeholder="Kicker Portal" class="px-3.5 py-2 rounded-xl border border-[#111111]/15 text-xs font-bold" />
+          <input type="text" id="adm-portal-title" placeholder="Judul Bagian Portal" class="px-3.5 py-2 rounded-xl border border-[#111111]/15 text-xs font-bold" />
+          <input type="text" id="adm-portal-sub" placeholder="Subjudul Bagian Portal" class="px-3.5 py-2 rounded-xl border border-[#111111]/15 text-xs" />
+        </div>
+
+        <div id="admin-portals-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- 7. TAMBAH / HAPUS / EDIT KOLOM TAMBAHAN (Custom Columns with Photo & Link) -->
+      <div class="youth-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#111111]/12 pb-3">
+          <div>
+            <h2 class="font-display-semi font-extrabold text-2xl text-[#111111]">Tambah / Hapus Kolom Tambahan</h2>
+            <p class="text-xs text-[#52525B]">Buat kolom baru (komisi, pengumuman, agenda, atau galeri) lengkap dengan foto, teks, dan tautan, atau hapus kolom yang tidak dipakai.</p>
+          </div>
+          <button type="button" onclick="addCustomColumnItem()"
+            class="px-4 py-2 rounded-full bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-extrabold transition cursor-pointer">
+            + Tambah Kolom Baru
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" id="adm-custom-kicker" placeholder="Kicker Kolom" class="px-3.5 py-2 rounded-xl border border-[#111111]/15 text-xs font-bold" />
+          <input type="text" id="adm-custom-title" placeholder="Judul Bagian Kolom" class="px-3.5 py-2 rounded-xl border border-[#111111]/15 text-xs font-bold" />
+          <input type="text" id="adm-custom-sub" placeholder="Subjudul Bagian Kolom" class="px-3.5 py-2 rounded-xl border border-[#111111]/15 text-xs" />
+        </div>
+
+        <div id="admin-custom-columns-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- 8. KELOLA ASPIRASI: STATUS & TANGGAPAN RESMI MPK -->
+      <div class="youth-card p-6 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#111111]/12 pb-3">
+          <div>
+            <h2 class="font-display-semi font-extrabold text-2xl text-[#111111]">Kelola Aspirasi &amp; Tanggapan</h2>
+            <p class="text-xs text-[#52525B]">Ubah status tindak lanjut, tulis balasan MPK, atau hapus aspirasi.</p>
+          </div>
+          <span id="admin-asp-badge" class="px-3 py-1 rounded-full bg-[#FACC15]/35 text-[#111111] text-xs font-extrabold">
+            0 Aspirasi
+          </span>
+        </div>
+
+        <div id="admin-aspirasi-container" class="space-y-3.5 max-h-[500px] overflow-y-auto pr-1">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- 9. EDIT FOOTER -->
+      <div class="youth-card p-6 sm:p-7 space-y-4">
+        <h2 class="font-display-semi font-extrabold text-2xl text-[#111111] border-b border-[#111111]/12 pb-3">
+          Informasi Footer
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Judul Organisasi</label>
+            <input type="text" id="adm-ftr-title" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Subjudul Organisasi</label>
+            <input type="text" id="adm-ftr-sub" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Alamat Sekolah</label>
+            <input type="text" id="adm-ftr-address" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Tagline Kanan Bawah</label>
+            <input type="text" id="adm-ftr-tag" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">Teks Hak Cipta / Credit</label>
+          <input type="text" id="adm-ftr-credit" class="w-full px-3.5 py-2.5 rounded-xl border border-[#111111]/15 text-sm" />
+        </div>
+      </div>
+
+      <!-- 10. KEAMANAN AKUN ADMIN (Ganti Email & Password) -->
+      <div class="youth-card p-6 sm:p-7 space-y-5">
+        <h2 class="font-display-semi font-extrabold text-2xl text-[#111111] border-b border-[#111111]/12 pb-3">
+          Akun Admin (Email &amp; Password)
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-4 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#EA580C]">Ganti Email Admin</h3>
+            <p class="text-xs text-[#52525B]">
+              Email aktif: <strong id="adm-current-email" class="text-[#111111]">admin@mpk17bekasi.id</strong>
+            </p>
+            <input type="email" id="adm-new-email" placeholder="Email admin baru..."
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#111111]/15 text-sm" />
+            <button type="button" onclick="changeAdminEmail()"
+              class="px-4 py-2.5 rounded-full bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-extrabold transition cursor-pointer">
+              Simpan Email Baru
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#111111]">Ganti Password Admin</h3>
+            <input type="password" id="adm-old-pass" placeholder="Password saat ini"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#111111]/15 text-sm" />
+            <input type="password" id="adm-new-pass" placeholder="Password baru (minimal 8 karakter)"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#111111]/15 text-sm" />
+            <input type="password" id="adm-confirm-pass" placeholder="Ulangi password baru"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#111111]/15 text-sm" />
+            <button type="button" onclick="changeAdminPassword()"
+              class="px-4 py-2.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-extrabold transition cursor-pointer">
+              Simpan Password Baru
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ADMIN LOGIN MODAL (Email + Password)
+  ========================================================================== -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-[#111111]/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#FFF8F1] border border-[#111111]/15 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative space-y-5">
+      <button type="button" onclick="closeLoginModal()" aria-label="Tutup modal login"
+        class="w-8 h-8 rounded-full bg-white border border-[#111111]/15 flex items-center justify-center text-xs font-bold text-[#111111] hover:bg-[#FACC15] absolute top-5 right-5 cursor-pointer">
+        ✕
+      </button>
+
+      <div class="space-y-1">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#EA580C]">
+          Autentikasi Pengurus
+        </span>
+        <h3 class="font-display-semi font-extrabold text-2xl sm:text-3xl text-[#111111]">
+          Masuk Panel Admin
+        </h3>
+        <p class="text-xs sm:text-sm text-[#52525B]">
+          Masukkan email dan password admin untuk mengedit konten situs MPK.
+        </p>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-[#111111] mb-1">Email</label>
+          <input type="email" id="login-email-input" required placeholder="admin@mpk17bekasi.id"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#111111]/15 text-sm focus:outline-none focus:border-[#F97316]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#111111] mb-1">Password</label>
+          <input type="password" id="login-password-input" required placeholder="Masukkan password"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#111111]/15 text-sm focus:outline-none focus:border-[#F97316]" />
+        </div>
+
+        <div id="login-error-msg" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">
+          Email atau password salah. Silakan coba lagi.
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-extrabold pill-pop cursor-pointer">
+          Masuk ke Mode Admin
+        </button>
+      </form>
+
+      <div class="p-3.5 rounded-2xl bg-white border border-[#111111]/12 text-xs text-[#52525B]">
+        <p class="font-bold text-[#111111]">Akun Bawaan:</p>
+        <p>Email: <span class="font-mono text-[#111111]">admin@mpk17bekasi.id</span> • Sandi: <span class="font-mono text-[#111111]">mpk17bekasi</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="youth-toast" class="hidden fixed bottom-6 right-6 z-50 bg-[#111111] text-white border border-[#FACC15]/60 px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#FACC15] animate-ping"></span>
+    <span id="youth-toast-msg">Tersimpan!</span>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT
+  ========================================================================== -->
+  <script>
+    const DATA_STORAGE_KEY = 'mpk17_youth_portal_full_v2';
+    const AUTH_STORAGE_KEY = 'mpk17_youth_portal_auth_v2';
+    const SESSION_KEY = 'mpk17_youth_portal_logged_in_v2';
+
+    const DEFAULT_ADMIN_AUTH = {
+      email: 'admin@mpk17bekasi.id',
+      password: 'mpk17bekasi'
+    };
+
+    const DEFAULT_VISUALS = {
+      logo1: `
+        <svg viewBox="0 0 80 80" class="w-full h-full">
+          <rect width="80" height="80" fill="#FFF8F1"/>
+          <circle cx="40" cy="40" r="32" fill="#FEF08A" stroke="#111111" stroke-width="2.5"/>
+          <text x="40" y="38" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="16" fill="#111111">17</text>
+          <text x="40" y="52" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8" fill="#EA580C">SMAN</text>
+        </svg>`,
+      logo2: `
+        <svg viewBox="0 0 80 80" class="w-full h-full">
+          <rect width="80" height="80" fill="#F97316"/>
+          <circle cx="40" cy="40" r="28" fill="#FACC15" stroke="#111111" stroke-width="2"/>
+          <text x="40" y="44" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="14" fill="#111111">MPK</text>
+        </svg>`,
+      m1Svg: `
+        <svg viewBox="0 0 180 190" class="w-full h-full">
+          <ellipse cx="90" cy="172" rx="46" ry="9" fill="#111111" opacity="0.1"/>
+          <ellipse cx="62" cy="36" rx="13" ry="26" transform="rotate(-14 62 36)" fill="#F97316"/>
+          <ellipse cx="118" cy="36" rx="13" ry="26" transform="rotate(14 118 36)" fill="#F97316"/>
+          <rect x="46" y="96" width="88" height="68" rx="30" fill="#111111"/>
+          <rect x="66" y="112" width="48" height="34" rx="14" fill="#FACC15"/>
+          <circle cx="90" cy="72" r="48" fill="#F97316"/>
+          <circle cx="73" cy="70" r="6" fill="#111111"/>
+          <circle cx="107" cy="70" r="6" fill="#111111"/>
+          <circle cx="75" cy="68" r="2.2" fill="#FFFFFF"/>
+          <circle cx="109" cy="68" r="2.2" fill="#FFFFFF"/>
+          <ellipse cx="63" cy="82" rx="6" ry="3.5" fill="#FACC15" opacity="0.8"/>
+          <ellipse cx="117" cy="82" rx="6" ry="3.5" fill="#FACC15" opacity="0.8"/>
+          <path d="M80 84 Q90 94 100 84" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>`,
+      m2Svg: `
+        <svg viewBox="0 0 180 190" class="w-full h-full">
+          <ellipse cx="90" cy="172" rx="44" ry="9" fill="#111111" opacity="0.1"/>
+          <path d="M90 28 Q106 4 120 18 Q106 34 90 28 Z" fill="#FACC15" stroke="#111111" stroke-width="1.6"/>
+          <line x1="90" y1="36" x2="90" y2="25" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="50" y="100" width="80" height="62" rx="28" fill="#EA580C"/>
+          <circle cx="90" cy="74" r="45" fill="#18181B"/>
+          <circle cx="74" cy="72" r="5.5" fill="#FACC15"/>
+          <circle cx="106" cy="72" r="5.5" fill="#FACC15"/>
+          <circle cx="76" cy="70" r="2" fill="#FFFFFF"/>
+          <circle cx="108" cy="70" r="2" fill="#FFFFFF"/>
+          <path d="M81 86 Q90 94 99 86 Z" fill="#FACC15"/>
+        </svg>`,
+      tentangArtwork: `
+        <svg viewBox="0 0 600 400" class="w-full h-full">
+          <rect width="600" height="400" fill="#FFF8F1"/>
+          <rect x="40" y="36" width="520" height="328" rx="24" fill="#FFFFFF" stroke="#111111" stroke-opacity="0.14" stroke-width="2"/>
+          <circle cx="155" cy="200" r="84" fill="#F97316" fill-opacity="0.14"/>
+          <circle cx="155" cy="200" r="58" fill="#111111"/>
+          <text x="155" y="196" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24" fill="#FFFFFF">MPK 17</text>
+          <text x="155" y="216" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="10" fill="#FACC15">BEKASI</text>
+
+          <rect x="270" y="84" width="246" height="104" rx="18" fill="#FFF8F1" stroke="#111111" stroke-opacity="0.14"/>
+          <text x="292" y="114" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="#EA580C">PERWAKILAN KELAS</text>
+          <text x="292" y="142" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="19" fill="#111111">Musyawarah Terbuka</text>
+          <text x="292" y="166" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#52525B">Menampung ide &amp; evaluasi siswa.</text>
+
+          <rect x="270" y="208" width="246" height="104" rx="18" fill="#FEF9C3" stroke="#FACC15"/>
+          <text x="292" y="238" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="#111111">SINERGI &amp; KONTROL</text>
+          <text x="292" y="266" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="19" fill="#111111">Program Tepat Sasaran</text>
+          <text x="292" y="290" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#52525B">Kawal agenda &amp; aturan bersama.</text>
+        </svg>`
+    };
+
+    const DEFAULT_PORTAL_DATA = {
+      brandName: 'MPK SMAN 17',
+      brandSub: 'Kota Bekasi',
+      logo1: '',
+      logo2: '',
+      tentangImg: '',
+      m1Img: '',
+      m2Img: '',
+      mascot1Name: 'Momo',
+      mascot1Role: 'Maskot Aspirasi & Ide',
+      mascot1Quote: 'Momo di sini! Punya ide program atau aspirasi kelas? Yuk kirim!',
+      mascot2Name: 'Pip',
+      mascot2Role: 'Maskot Kawal & Musyawarah',
+      mascot2Quote: 'Pip siap mengawal! Setiap suara dan musyawarah itu berharga.',
+      mascotGreeting: 'Halo! Momo & Pip siap dengar suaramu 🎉',
+      mascotQuotes: [
+        'Momo & Pip: "Ide kecil dari kelas bisa jadi perubahan besar!" 🌟',
+        'Momo: "Jangan sungkan kirim aspirasi ya, kami baca semua!" 💌',
+        'Pip: "Musyawarah bikin suasana sekolah makin kompak dan seru!" 🤝',
+        'Momo & Pip: "Semangat belajar & berproses di SMAN 17 Bekasi!" ✨'
+      ],
+      statusPill: 'Aspirasi Aktif',
+      heroIg: '@mpksman17bks',
+      heroBadge: 'Majelis Permusyawaratan Kelas • SMAN 17 Kota Bekasi',
+      heroTitleTop: 'Ruang Suara & Aksi',
+      heroTitleAccent: 'MPK SMAN 17',
+      heroTitleEnd: 'BEKASI',
+      heroMission: 'Wadah aspirasi, legislasi kesiswaan, dan pengawasan program kerja yang terbuka, seru, serta berintegritas—menghubungkan ide tiap kelas dengan kebijakan sekolah.',
+      ctaPrimary: 'Kirim Aspirasi',
+      ctaSecondary: 'Jelajahi Portal',
+      hl1: '🗳️ Demokrasi Aktif',
+      hl2: '📋 Legislasi & Seleksi',
+      hl3: '🔍 Kawal Proker',
+      stat1Num: '4',
+      stat1Lbl: 'Pilar Utama',
+      stat2Num: '100%',
+      stat2Lbl: 'Terbuka',
+      stat3Num: '#17',
+      stat3Lbl: 'Bekasi',
+      marqueeItems: [
+        'Suara Siswa Didengar',
+        'Legislasi & Aturan',
+        'Pengawasan Proker',
+        'Demokrasi Sekolah',
+        'Momo & Pip',
+        'MPK SMAN 17 Bekasi'
+      ],
+      tentangKicker: 'Tentang MPK',
+      tentangHeading: 'Jembatan Aspirasi & Demokrasi Siswa SMAN 17 Bekasi',
+      tentangNarrative: 'Majelis Permusyawaratan Kelas (MPK) SMAN 17 Kota Bekasi hadir sebagai rumah musyawarah bagi seluruh perwakilan kelas—menyalurkan suara siswa, menyusun aturan dasar organisasi, menyeleksi pengurus OSIS, serta mengawal program kerja agar berjalan transparan dan berdampak.',
+      tentangCaption: 'Kegiatan & Forum Perwakilan Kelas',
+      tentangBadge: 'MPK 17',
+      pilarKicker: 'Pilar & Fungsi MPK',
+      pilarTitle: 'Empat Gerak Utama MPK',
+      pilarSubtitle: 'Dirancang agar suara siswa tersalurkan dengan rapi dan tata kelola organisasi tetap akuntabel.',
+      pillars: [
+        {
+          emoji: '📣',
+          title: 'Aspirasi',
+          desc: 'Menampung dan menyalurkan gagasan, masukan, serta keluhan seluruh siswa secara terbuka dan adil.',
+          photo: ''
+        },
+        {
+          emoji: '📜',
+          title: 'Legislasi',
+          desc: 'Menyusun, meninjau, dan menetapkan aturan dasar organisasi serta mekanisme seleksi kesiswaan.',
+          photo: ''
+        },
+        {
+          emoji: '🛡️',
+          title: 'Pengawasan',
+          desc: 'Mengawal dan mengevaluasi pelaksanaan program kerja agar berjalan tertib, transparan, dan tepat sasaran.',
+          photo: ''
+        },
+        {
+          emoji: '🤝',
+          title: 'Sinergi',
+          desc: 'Membangun kolaborasi positif antarperwakilan kelas, OSIS, dan pihak sekolah demi kemajuan bersama.',
+          photo: ''
+        }
+      ],
+      portalKicker: 'Portal Tautan & Informasi',
+      portalTitle: 'Kanal Resmi & Jejaring MPK',
+      portalSubtitle: 'Kunjungi kanal publikasi, informasi kegiatan, serta rubrik kesiswaan MPK SMAN 17 Kota Bekasi.',
+      portals: [
+        {
+          badge: 'Instagram',
+          title: 'Akun Resmi @mpksman17bks',
+          desc: 'Update kegiatan, pengumuman sidang, serta informasi kesiswaan MPK SMAN 17 Kota Bekasi.',
+          cta: 'Kunjungi Instagram',
+          url: 'https://instagram.com/mpksman17bks'
+        },
+        {
+          badge: 'Literasi',
+          title: 'Portal Kebahasaan',
+          desc: 'Wadah karya tulis, diskusi literasi, dan kegiatan kebahasaan siswa SMAN 17.',
+          cta: 'Buka Portal',
+          url: ''
+        },
+        {
+          badge: 'Budaya',
+          title: 'Portal Kebudayaan',
+          desc: 'Ruang apresiasi seni, kreativitas, dan tradisi budaya pelajar SMAN 17 Bekasi.',
+          cta: 'Buka Portal',
+          url: ''
+        }
+      ],
+      customColKicker: 'Kolom & Rubrik Tambahan',
+      customColTitle: 'Sorotan Komisi & Agenda',
+      customColSubtitle: 'Kolom fleksibel yang dapat ditambah, diubah, atau dihapus langsung dari panel Admin.',
+      customColumns: [
+        {
+          tag: 'Komisi Aspirasi',
+          title: 'Rekap Suara Tiap Kelas',
+          desc: 'Catatan aspirasi harian dari perwakilan kelas X, XI, dan XII yang dirangkum sebelum musyawarah.',
+          cta: 'Isi Aspirasi',
+          url: '#aspirasi',
+          photo: ''
+        },
+        {
+          tag: 'Evaluasi & Kontrol',
+          title: 'Kawal Program Kerja',
+          desc: 'Pemantauan jadwal, kesiapan teknis, dan evaluasi kegiatan kesiswaan agar berjalan sesuai aturan.',
+          cta: 'Lihat Pilar',
+          url: '#pilar',
+          photo: ''
+        },
+        {
+          tag: 'Kolaborasi',
+          title: 'Forum Perwakilan Angkatan',
+          desc: 'Ruang koordinasi antarperwakilan kelas untuk menyatukan gagasan dan solusi bersama.',
+          cta: 'Buka Portal',
+          url: '#portal',
+          photo: ''
+        }
+      ],
+      aspirations: [
+        {
+          id: 1,
+          sender: 'Alya Rahma',
+          kelas: 'XI MIPA 1',
+          category: 'Fasilitas Sekolah',
+          message: 'Semoga area taman baca dan titik pengisian daya gawai di selasar bisa ditambah agar makin nyaman saat jam istirahat.',
+          status: 'Diproses',
+          response: 'Sudah dicatat komisi fasilitas dan akan dibahas pada rapat koordinasi berikutnya.',
+          date: '06 Des 2026'
+        },
+        {
+          id: 2,
+          sender: 'Anonim',
+          kelas: 'XII IPS 2',
+          category: 'Program Kerja & Event',
+          message: 'Seru banget kalau ada sesi diskusi terbuka antarperwakilan kelas sebelum event besar sekolah dimulai!',
+          status: 'Ditindaklanjuti',
+          response: 'Agenda pra-event forum kelas sudah dijadwalkan bersama perwakilan tiap angkatan.',
+          date: '04 Des 2026'
+        },
+        {
+          id: 3,
+          sender: 'Rafi Pratama',
+          kelas: 'X-3',
+          category: 'Aspirasi Kelas',
+          message: 'Mohon informasi jadwal pleno MPK agar perwakilan kelas bisa menyiapkan catatan dari teman-teman sekelas.',
+          status: 'Menunggu',
+          response: '',
+          date: '07 Des 2026'
+        }
+      ],
+      footerTitle: 'MPK SMAN 17 Kota Bekasi',
+      footerSub: 'Majelis Permusyawaratan Kelas',
+      footerAddress: 'Jl. H. Ilyas No. 17, Jaka Mulya, Kec. Bekasi Selatan, Kota Bekasi, Jawa Barat.',
+      footerCredit: '© 2026 MPK SMAN 17 Kota Bekasi. Dari Siswa, Oleh Siswa, Untuk Bersama.',
+      footerTag: 'Momo & Pip • Suara Kita Berarti'
+    };
+
+    let portalData = JSON.parse(JSON.stringify(DEFAULT_PORTAL_DATA));
+    let adminAuth = { ...DEFAULT_ADMIN_AUTH };
+    let currentFilter = 'Semua';
+    let quoteIdx = 0;
+
+    // =========================================================================
+    // STARTUP & STORAGE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPortalStorage();
+      renderPublicPortal();
+      setupAnimations();
+      window.addEventListener('scroll', handleScrollProgress, { passive: true });
+    });
+
+    function loadPortalStorage() {
+      try {
+        const rawData = localStorage.getItem(DATA_STORAGE_KEY);
+        if (rawData) {
+          portalData = { ...DEFAULT_PORTAL_DATA, ...JSON.parse(rawData) };
+        }
+        const rawAuth = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (rawAuth) {
+          adminAuth = { ...DEFAULT_ADMIN_AUTH, ...JSON.parse(rawAuth) };
+        }
+      } catch (e) {
+        console.warn('Storage error:', e);
+      }
+    }
+
+    function persistPortalStorage() {
+      try {
+        localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify(portalData));
+      } catch (e) {
+        showToast('Ukuran gambar terlalu besar untuk penyimpanan browser.');
+      }
+    }
+
+    function resetAllPortalData() {
+      portalData = JSON.parse(JSON.stringify(DEFAULT_PORTAL_DATA));
+      persistPortalStorage();
+      openAdminWorkspace();
+      showToast('Semua konten dikembalikan ke bawaan.');
+    }
+
+    function handleScrollProgress() {
+      const el = document.documentElement;
+      const top = el.scrollTop || document.body.scrollTop;
+      const max = el.scrollHeight - el.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
+      document.getElementById('scroll-progress-bar').style.width = pct + '%';
+
+      const hdr = document.getElementById('site-header');
+      if (top > 12) {
+        hdr.classList.add('shadow-xs');
+      } else {
+        hdr.classList.remove('shadow-xs');
+      }
+    }
+
+    // =========================================================================
+    // RENDER PUBLIC PORTAL
+    // =========================================================================
+    function renderMediaSlot(customSrc, fallbackSvg, alt, imgClass = 'w-full h-full object-cover') {
+      if (customSrc && customSrc.trim() !== '') {
+        return `<img src="${escapeAttr(customSrc)}" alt="${escapeAttr(alt)}" class="${imgClass}" onerror="this.style.display='none'" />`;
+      }
+      return fallbackSvg;
+    }
+
+    function renderMascotStageHtml() {
+      const m1Name = portalData.mascot1Name || 'Maskot 1';
+      const m2Name = portalData.mascot2Name || 'Maskot 2';
+
+      const m1Visual = renderMediaSlot(
+        portalData.m1Img,
+        DEFAULT_VISUALS.m1Svg,
+        m1Name,
+        'w-full h-full object-cover rounded-2xl'
+      );
+      const m2Visual = renderMediaSlot(
+        portalData.m2Img,
+        DEFAULT_VISUALS.m2Svg,
+        m2Name,
+        'w-full h-full object-cover rounded-2xl'
+      );
+
+      return `
+        <div class="w-full h-full grid grid-cols-2 gap-3 p-3 items-end">
+          <div class="h-full flex flex-col items-center justify-between bg-white/80 border border-[#111111]/12 rounded-2xl p-2">
+            <div class="w-full flex-1 min-h-[145px] overflow-hidden rounded-xl flex items-center justify-center">
+              ${m1Visual}
+            </div>
+            <span class="mt-1.5 px-3 py-0.5 rounded-full bg-[#111111] text-[#FACC15] font-display-semi font-bold text-xs truncate max-w-full">
+              ${escapeHtml(m1Name)}
+            </span>
+          </div>
+
+          <div class="h-full flex flex-col items-center justify-between bg-white/80 border border-[#111111]/12 rounded-2xl p-2">
+            <div class="w-full flex-1 min-h-[145px] overflow-hidden rounded-xl flex items-center justify-center">
+              ${m2Visual}
+            </div>
+            <span class="mt-1.5 px-3 py-0.5 rounded-full bg-[#FACC15] text-[#111111] font-display-semi font-bold text-xs truncate max-w-full">
+              ${escapeHtml(m2Name)}
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPublicPortal() {
+      // Brand & Logos
+      document.getElementById('hdr-brand-name').textContent = portalData.brandName;
+      document.getElementById('hdr-brand-sub').textContent = portalData.brandSub;
+
+      const logo1Html = renderMediaSlot(portalData.logo1, DEFAULT_VISUALS.logo1, 'Logo 1');
+      const logo2Html = renderMediaSlot(portalData.logo2, DEFAULT_VISUALS.logo2, 'Logo 2');
+      document.getElementById('hdr-logo-1').innerHTML = logo1Html;
+      document.getElementById('hdr-logo-2').innerHTML = logo2Html;
+      document.getElementById('ftr-logo-1').innerHTML = logo1Html;
+      document.getElementById('ftr-logo-2').innerHTML = logo2Html;
+
+      // Status & IG
+      document.getElementById('hdr-status-pill').textContent = portalData.statusPill;
+      const rawHandle = (portalData.heroIg || '@mpksman17bks').trim();
+      const cleanHandle = rawHandle.startsWith('@') ? rawHandle : '@' + rawHandle;
+      const igHref = 'https://instagram.com/' + cleanHandle.replace(/^@/, '');
+      document.getElementById('hdr-ig-text').textContent = cleanHandle;
+      document.getElementById('hdr-ig-link').href = igHref;
+      document.getElementById('mob-ig-link').href = igHref;
+      document.getElementById('mob-ig-link').textContent = `Instagram ${cleanHandle} ↗`;
+
+      const loggedIn = localStorage.getItem(SESSION_KEY) === 'true';
+      document.getElementById('hdr-admin-label').textContent = loggedIn ? 'Mode Admin' : 'Admin';
+
+      // Hero & Mascots
+      document.getElementById('hero-badge').textContent = portalData.heroBadge;
+      document.getElementById('hero-title-top').textContent = portalData.heroTitleTop;
+      document.getElementById('hero-title-accent').textContent = portalData.heroTitleAccent;
+      document.getElementById('hero-title-end').textContent = portalData.heroTitleEnd;
+      document.getElementById('hero-mission').textContent = portalData.heroMission;
+      document.getElementById('hero-cta-primary').innerHTML = `
+        <span>${escapeHtml(portalData.ctaPrimary)}</span>
+        <span class="animate-cute-wiggle inline-block" aria-hidden="true">💬</span>
+      `;
+      document.getElementById('hero-cta-secondary').innerHTML = `
+        <span>${escapeHtml(portalData.ctaSecondary)}</span>
+        <span aria-hidden="true">→</span>
+      `;
+      document.getElementById('hl-1').textContent = portalData.hl1;
+      document.getElementById('hl-2').textContent = portalData.hl2;
+      document.getElementById('hl-3').textContent = portalData.hl3;
+
+      document.getElementById('mascot-speech-bubble').textContent = portalData.mascotGreeting;
+      document.getElementById('hero-artwork-stage').innerHTML = renderMascotStageHtml();
+      document.getElementById('pill-mascot-1-name').textContent = portalData.mascot1Name;
+      document.getElementById('pill-mascot-1-role').textContent = portalData.mascot1Role;
+      document.getElementById('pill-mascot-2-name').textContent = portalData.mascot2Name;
+      document.getElementById('pill-mascot-2-role').textContent = portalData.mascot2Role;
+
+      // Marquee
+      const marqueeArr = (portalData.marqueeItems || []).filter(Boolean);
+      const loopChunk = marqueeArr.map(txt => `
+        <span class="inline-flex items-center gap-8">
+          <span>${escapeHtml(txt)}</span>
+          <span class="text-[#FACC15]">✦</span>
+        </span>
+      `).join('');
+      document.getElementById('marquee-stream').innerHTML = loopChunk + loopChunk + loopChunk;
+
+      // Tentang & Stats
+      document.getElementById('tentang-photo-container').innerHTML = renderMediaSlot(
+        portalData.tentangImg,
+        DEFAULT_VISUALS.tentangArtwork,
+        'Tentang MPK SMAN 17 Bekasi'
+      );
+      document.getElementById('tentang-photo-caption').textContent = portalData.tentangCaption;
+      document.getElementById('tentang-photo-badge').textContent = portalData.tentangBadge;
+      document.getElementById('tentang-kicker').textContent = portalData.tentangKicker;
+      document.getElementById('tentang-heading').textContent = portalData.tentangHeading;
+      document.getElementById('tentang-narrative').textContent = portalData.tentangNarrative;
+      document.getElementById('stat-1-num').textContent = portalData.stat1Num;
+      document.getElementById('stat-1-lbl').textContent = portalData.stat1Lbl;
+      document.getElementById('stat-2-num').textContent = portalData.stat2Num;
+      document.getElementById('stat-2-lbl').textContent = portalData.stat2Lbl;
+      document.getElementById('stat-3-num').textContent = portalData.stat3Num;
+      document.getElementById('stat-3-lbl').textContent = portalData.stat3Lbl;
+
+      // Pillars Grid
+      document.getElementById('pilar-kicker').textContent = portalData.pilarKicker;
+      document.getElementById('pilar-title').textContent = portalData.pilarTitle;
+      document.getElementById('pilar-subtitle').textContent = portalData.pilarSubtitle;
+
+      document.getElementById('pillars-grid').innerHTML = (portalData.pillars || []).map(card => `
+        <article class="youth-card p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            ${card.photo && card.photo.trim() !== '' ? `
+              <div class="w-full h-32 rounded-2xl overflow-hidden border border-[#111111]/10 bg-[#FFF8F1]">
+                <img src="${escapeAttr(card.photo)}" alt="${escapeAttr(card.title)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+              </div>
+            ` : ''}
+            <div class="w-12 h-12 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 flex items-center justify-center text-2xl animate-cute-wiggle">
+              ${escapeHtml(card.emoji || '✨')}
+            </div>
+            <h3 class="font-display-semi font-extrabold text-xl text-[#111111]">
+              ${escapeHtml(card.title)}
+            </h3>
+            <p class="text-sm text-[#52525B] leading-relaxed">
+              ${escapeHtml(card.desc)}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-[#111111]/10 text-[11px] font-extrabold text-[#EA580C]">
+            Pilar MPK SMAN 17
+          </div>
+        </article>
+      `).join('');
+
+      // Portals Grid
+      document.getElementById('portal-kicker').textContent = portalData.portalKicker;
+      document.getElementById('portal-title').textContent = portalData.portalTitle;
+      document.getElementById('portal-subtitle').textContent = portalData.portalSubtitle;
+
+      document.getElementById('portals-grid').innerHTML = (portalData.portals || []).map(item => {
+        const validUrl = item.url && item.url.trim() !== '';
+        const btnLabel = validUrl ? (item.cta || 'Buka Tautan') : 'Segera Hadir';
+        const onClickCode = validUrl
+          ? `onclick="window.open('${escapeAttr(item.url)}', '_blank', 'noopener')"`
+          : `onclick="showToast('Tautan portal ini belum ditambahkan oleh admin.')"`;
+
+        return `
+          <div ${onClickCode}
+            class="youth-card p-6 flex flex-col justify-between space-y-4 cursor-pointer group">
+            <div class="space-y-2.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#FACC15]/30 text-[#111111] text-[11px] font-extrabold">
+                ${escapeHtml(item.badge || 'Portal')}
+              </span>
+              <h3 class="font-display-semi font-extrabold text-xl text-[#111111] group-hover:text-[#EA580C] transition-colors">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="text-sm text-[#52525B] leading-relaxed">
+                ${escapeHtml(item.desc)}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#111111]/10 flex items-center justify-between text-xs font-extrabold ${validUrl ? 'text-[#111111]' : 'text-[#71717A]'}">
+              <span>${escapeHtml(btnLabel)}</span>
+              <span class="group-hover:translate-x-1 transition-transform">${validUrl ? '↗' : '•'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Custom Columns Section
+      document.getElementById('custom-col-kicker').textContent = portalData.customColKicker;
+      document.getElementById('custom-col-title').textContent = portalData.customColTitle;
+      document.getElementById('custom-col-subtitle').textContent = portalData.customColSubtitle;
+
+      const customCols = portalData.customColumns || [];
+      document.getElementById('custom-columns-grid').innerHTML = customCols.length === 0
+        ? `<div class="col-span-full youth-card p-8 text-center text-sm text-[#52525B]">Belum ada kolom tambahan. Tambahkan lewat Panel Admin.</div>`
+        : customCols.map(col => {
+            const linkVal = (col.url || '').trim();
+            const actionHtml = linkVal
+              ? `<a href="${escapeAttr(linkVal)}" ${linkVal.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#EA580C] hover:underline">${escapeHtml(col.cta || 'Selengkapnya')} →</a>`
+              : `<span class="text-xs font-bold text-[#71717A]">${escapeHtml(col.cta || 'Informasi MPK')}</span>`;
+
+            return `
+              <article class="youth-card p-6 flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                  ${col.photo && col.photo.trim() !== '' ? `
+                    <div class="w-full h-36 rounded-2xl overflow-hidden border border-[#111111]/10 bg-[#FFF8F1]">
+                      <img src="${escapeAttr(col.photo)}" alt="${escapeAttr(col.title)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                    </div>
+                  ` : ''}
+                  <span class="inline-block px-3 py-1 rounded-full bg-[#F97316]/12 text-[#EA580C] text-[11px] font-extrabold">
+                    ${escapeHtml(col.tag || 'Kolom')}
+                  </span>
+                  <h3 class="font-display-semi font-extrabold text-xl text-[#111111]">
+                    ${escapeHtml(col.title)}
+                  </h3>
+                  <p class="text-sm text-[#52525B] leading-relaxed">
+                    ${escapeHtml(col.desc)}
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-[#111111]/10 flex items-center justify-between">
+                  ${actionHtml}
+                </div>
+              </article>
+            `;
+          }).join('');
+
+      // Aspirasi Feed
+      renderAspirasiFeed();
+
+      // Footer
+      document.getElementById('ftr-org-title').textContent = portalData.footerTitle;
+      document.getElementById('ftr-org-sub').textContent = portalData.footerSub;
+      document.getElementById('ftr-address').textContent = portalData.footerAddress;
+      document.getElementById('ftr-credit').textContent = portalData.footerCredit;
+      document.getElementById('ftr-tag').textContent = portalData.footerTag;
+    }
+
+    // =========================================================================
+    // INTERACTIVE MASCOT REACTIONS
+    // =========================================================================
+    function triggerMascotCheer() {
+      const stage = document.getElementById('hero-artwork-stage');
+      const bubble = document.getElementById('mascot-speech-bubble');
+      stage.classList.remove('is-hopping');
+      void stage.offsetWidth;
+      stage.classList.add('is-hopping');
+
+      const list = (portalData.mascotQuotes || []).filter(Boolean);
+      if (list.length > 0) {
+        quoteIdx = (quoteIdx + 1) % list.length;
+        bubble.textContent = list[quoteIdx];
+      } else {
+        bubble.textContent = portalData.mascotGreeting || 'Halo! Kami siap mendengarkan suaramu!';
+      }
+    }
+
+    function selectMascotMood(index) {
+      const stage = document.getElementById('hero-artwork-stage');
+      const bubble = document.getElementById('mascot-speech-bubble');
+      stage.classList.remove('is-hopping');
+      void stage.offsetWidth;
+      stage.classList.add('is-hopping');
+
+      if (index === 0) {
+        bubble.textContent = portalData.mascot1Quote || `${portalData.mascot1Name} siap menerima aspirasi kamu!`;
+      } else {
+        bubble.textContent = portalData.mascot2Quote || `${portalData.mascot2Name} siap mengawal musyawarah!`;
+      }
+    }
+
+    // =========================================================================
+    // ASPIRASI SUBMISSION, FILTER & FEED
+    // =========================================================================
+    function toggleAnonInput() {
+      const anon = document.getElementById('asp-anon-toggle').checked;
+      const nameInput = document.getElementById('asp-nama');
+      if (anon) {
+        nameInput.value = 'Anonim';
+        nameInput.disabled = true;
+        nameInput.classList.add('opacity-55');
+      } else {
+        if (nameInput.value === 'Anonim') nameInput.value = '';
+        nameInput.disabled = false;
+        nameInput.classList.remove('opacity-55');
+      }
+    }
+
+    function handleAspirasiSubmit(e) {
+      e.preventDefault();
+      const isAnon = document.getElementById('asp-anon-toggle').checked;
+      const rawName = document.getElementById('asp-nama').value.trim();
+      const sender = isAnon || !rawName ? 'Anonim' : rawName;
+      const kelas = document.getElementById('asp-kelas').value.trim() || 'Siswa SMAN 17';
+      const category = document.getElementById('asp-kategori').value;
+      const message = document.getElementById('asp-pesan').value.trim();
+      if (!message) return;
+
+      const today = new Date().toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+
+      portalData.aspirations.unshift({
+        id: Date.now(),
+        sender,
+        kelas,
+        category,
+        message,
+        status: 'Menunggu',
+        response: '',
+        date: today
+      });
+
+      persistPortalStorage();
+      document.getElementById('aspirasi-form').reset();
+      toggleAnonInput();
+      renderAspirasiFeed();
+      showToast('Aspirasi kamu berhasil terkirim! 🎉');
+    }
+
+    function setAspFilter(tab) {
+      currentFilter = tab;
+      document.querySelectorAll('.asp-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === tab;
+        btn.className = active
+          ? 'asp-tab-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#FACC15] text-[#111111] pill-pop cursor-pointer'
+          : 'asp-tab-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/18 text-neutral-200 pill-pop cursor-pointer';
+      });
+      renderAspirasiFeed();
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === 'Ditindaklanjuti') return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30';
+      if (status === 'Diproses') return 'bg-[#F97316]/25 text-[#FDBA74] border-[#F97316]/45';
+      return 'bg-[#FACC15]/20 text-[#FACC15] border-[#FACC15]/40';
+    }
+
+    function renderAspirasiFeed() {
+      const list = portalData.aspirations || [];
+      const visible = currentFilter === 'Semua'
+        ? list
+        : list.filter(item => item.status === currentFilter);
+
+      document.getElementById('asp-count-label').textContent =
+        `Menampilkan ${visible.length} dari ${list.length} aspirasi`;
+
+      const feed = document.getElementById('aspirasi-feed');
+      if (visible.length === 0) {
+        feed.innerHTML = `
+          <div class="rounded-2xl bg-[#18181B] border border-white/10 p-8 text-center text-sm text-neutral-400">
+            Belum ada aspirasi dengan status "${escapeHtml(currentFilter)}".
+          </div>`;
+        return;
+      }
+
+      feed.innerHTML = visible.map(item => `
+        <div class="rounded-2xl bg-[#18181B] border border-white/10 hover:border-[#F97316]/50 p-5 space-y-3 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-bold text-white">${escapeHtml(item.sender)}</span>
+              <span class="text-neutral-500">•</span>
+              <span class="text-neutral-300">${escapeHtml(item.kelas)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/8 text-neutral-200 text-[11px] font-semibold">
+                ${escapeHtml(item.category)}
+              </span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold ${getStatusBadgeClass(item.status)}">
+              ${escapeHtml(item.status)}
+            </span>
+          </div>
+
+          <p class="text-sm text-neutral-100 leading-relaxed">
+            ${escapeHtml(item.message)}
+          </p>
+
+          ${item.response ? `
+            <div class="p-3 rounded-xl bg-[#F97316]/15 border border-[#FACC15]/30 text-xs text-neutral-100">
+              <span class="font-extrabold text-[#FACC15]">Tanggapan MPK:</span> ${escapeHtml(item.response)}
+            </div>
+          ` : ''}
+
+          <div class="text-[11px] text-neutral-400">
+            ${escapeHtml(item.date)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // GSAP + SCROLLTRIGGER ANIMATIONS
+    // =========================================================================
+    function setupAnimations() {
+      if (typeof gsap === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('.hero-stagger', {
+        y: 22,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.08,
+        ease: 'back.out(1.2)',
+        clearProps: 'transform,opacity'
+      });
+
+      gsap.utils.toArray('.reveal-section').forEach(section => {
+        gsap.from(section, {
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 86%',
+            once: true
+          },
+          y: 24,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        });
+      });
+    }
+
+    // =========================================================================
+    // MOBILE MENU & ADMIN AUTHENTICATION
+    // =========================================================================
+    function toggleMobileMenu() {
+      document.getElementById('mobile-nav-drawer').classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-nav-drawer').classList.add('hidden');
+    }
+
+    function handleAdminAccess() {
+      if (localStorage.getItem(SESSION_KEY) === 'true') {
+        openAdminWorkspace();
+      } else {
+        document.getElementById('login-email-input').value = '';
+        document.getElementById('login-password-input').value = '';
+        document.getElementById('login-error-msg').classList.add('hidden');
+        document.getElementById('admin-login-modal').classList.remove('hidden');
+      }
+    }
+
+    function closeLoginModal() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email-input').value.trim().toLowerCase();
+      const pass = document.getElementById('login-password-input').value;
+
+      if (email === adminAuth.email.trim().toLowerCase() && pass === adminAuth.password) {
+        localStorage.setItem(SESSION_KEY, 'true');
+        closeLoginModal();
+        openAdminWorkspace();
+        showToast('Selamat datang di Mode Admin! ✨');
+      } else {
+        document.getElementById('login-error-msg').classList.remove('hidden');
+      }
+    }
+
+    function lockAndResetAdminSession() {
+      localStorage.removeItem(SESSION_KEY);
+      exitAdminToSite();
+      showToast('Sesi admin dikunci.');
+    }
+
+    // =========================================================================
+    // ADMIN WORKSPACE: EDITING, DYNAMIC COLUMNS/CARDS, ASPIRATIONS & EXPORT
+    // =========================================================================
+    function openAdminWorkspace() {
+      document.getElementById('public-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      document.getElementById('admin-email-indicator').textContent = adminAuth.email;
+      document.getElementById('adm-current-email').textContent = adminAuth.email;
+
+      // Mascot fields
+      document.getElementById('adm-m1-name').value = portalData.mascot1Name;
+      document.getElementById('adm-m1-role').value = portalData.mascot1Role;
+      document.getElementById('adm-m1-quote').value = portalData.mascot1Quote;
+      document.getElementById('adm-m2-name').value = portalData.mascot2Name;
+      document.getElementById('adm-m2-role').value = portalData.mascot2Role;
+      document.getElementById('adm-m2-quote').value = portalData.mascot2Quote;
+      document.getElementById('adm-mascot-greet').value = portalData.mascotGreeting;
+      document.getElementById('adm-mascot-quotes').value = (portalData.mascotQuotes || []).join('\n');
+
+      syncMediaPreviews();
+
+      // Brand, Hero, CTAs, Highlights, Stats, Marquee
+      document.getElementById('adm-brand-name').value = portalData.brandName;
+      document.getElementById('adm-brand-sub').value = portalData.brandSub;
+      document.getElementById('adm-status-pill').value = portalData.statusPill;
+      document.getElementById('adm-hero-badge').value = portalData.heroBadge;
+      document.getElementById('adm-hero-ig').value = portalData.heroIg;
+      document.getElementById('adm-hero-top').value = portalData.heroTitleTop;
+      document.getElementById('adm-hero-accent').value = portalData.heroTitleAccent;
+      document.getElementById('adm-hero-end').value = portalData.heroTitleEnd;
+      document.getElementById('adm-cta-primary').value = portalData.ctaPrimary;
+      document.getElementById('adm-cta-secondary').value = portalData.ctaSecondary;
+      document.getElementById('adm-hl-1').value = portalData.hl1;
+      document.getElementById('adm-hl-2').value = portalData.hl2;
+      document.getElementById('adm-hl-3').value = portalData.hl3;
+      document.getElementById('adm-hero-mission').value = portalData.heroMission;
+
+      document.getElementById('adm-stat1-num').value = portalData.stat1Num;
+      document.getElementById('adm-stat1-lbl').value = portalData.stat1Lbl;
+      document.getElementById('adm-stat2-num').value = portalData.stat2Num;
+      document.getElementById('adm-stat2-lbl').value = portalData.stat2Lbl;
+      document.getElementById('adm-stat3-num').value = portalData.stat3Num;
+      document.getElementById('adm-stat3-lbl').value = portalData.stat3Lbl;
+
+      document.getElementById('adm-marquee-list').value = (portalData.marqueeItems || []).join('\n');
+
+      // Tentang
+      document.getElementById('adm-tentang-kicker').value = portalData.tentangKicker;
+      document.getElementById('adm-tentang-cap').value = portalData.tentangCaption;
+      document.getElementById('adm-tentang-badge').value = portalData.tentangBadge;
+      document.getElementById('adm-tentang-heading').value = portalData.tentangHeading;
+      document.getElementById('adm-tentang-narrative').value = portalData.tentangNarrative;
+
+      // Section headers for Pillars, Portals, Custom Columns
+      document.getElementById('adm-pilar-kicker').value = portalData.pilarKicker;
+      document.getElementById('adm-pilar-title').value = portalData.pilarTitle;
+      document.getElementById('adm-pilar-sub').value = portalData.pilarSubtitle;
+
+      document.getElementById('adm-portal-kicker').value = portalData.portalKicker;
+      document.getElementById('adm-portal-title').value = portalData.portalTitle;
+      document.getElementById('adm-portal-sub').value = portalData.portalSubtitle;
+
+      document.getElementById('adm-custom-kicker').value = portalData.customColKicker;
+      document.getElementById('adm-custom-title').value = portalData.customColTitle;
+      document.getElementById('adm-custom-sub').value = portalData.customColSubtitle;
+
+      renderAdminPillars();
+      renderAdminPortals();
+      renderAdminCustomColumns();
+      renderAdminAspirations();
+
+      // Footer
+      document.getElementById('adm-ftr-title').value = portalData.footerTitle;
+      document.getElementById('adm-ftr-sub').value = portalData.footerSub;
+      document.getElementById('adm-ftr-address').value = portalData.footerAddress;
+      document.getElementById('adm-ftr-tag').value = portalData.footerTag;
+      document.getElementById('adm-ftr-credit').value = portalData.footerCredit;
+    }
+
+    function syncMascotEditorLive() {
+      portalData.mascot1Name = document.getElementById('adm-m1-name').value;
+      portalData.mascot1Role = document.getElementById('adm-m1-role').value;
+      portalData.mascot1Quote = document.getElementById('adm-m1-quote').value;
+      portalData.mascot2Name = document.getElementById('adm-m2-name').value;
+      portalData.mascot2Role = document.getElementById('adm-m2-role').value;
+      portalData.mascot2Quote = document.getElementById('adm-m2-quote').value;
+    }
+
+    function exitAdminToSite() {
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('public-view').classList.remove('hidden');
+      renderPublicPortal();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function syncMediaPreviews() {
+      document.getElementById('adm-prev-m1Img').innerHTML = renderMediaSlot(portalData.m1Img, DEFAULT_VISUALS.m1Svg, 'Preview Maskot 1');
+      document.getElementById('adm-prev-m2Img').innerHTML = renderMediaSlot(portalData.m2Img, DEFAULT_VISUALS.m2Svg, 'Preview Maskot 2');
+      document.getElementById('adm-prev-logo1').innerHTML = renderMediaSlot(portalData.logo1, DEFAULT_VISUALS.logo1, 'Preview Logo 1');
+      document.getElementById('adm-prev-logo2').innerHTML = renderMediaSlot(portalData.logo2, DEFAULT_VISUALS.logo2, 'Preview Logo 2');
+      document.getElementById('adm-prev-tentangImg').innerHTML = renderMediaSlot(portalData.tentangImg, DEFAULT_VISUALS.tentangArtwork, 'Preview Tentang');
+
+      document.getElementById('adm-url-m1Img').value = portalData.m1Img.startsWith('data:') ? '' : portalData.m1Img;
+      document.getElementById('adm-url-m2Img').value = portalData.m2Img.startsWith('data:') ? '' : portalData.m2Img;
+      document.getElementById('adm-url-logo1').value = portalData.logo1.startsWith('data:') ? '' : portalData.logo1;
+      document.getElementById('adm-url-logo2').value = portalData.logo2.startsWith('data:') ? '' : portalData.logo2;
+      document.getElementById('adm-url-tentangImg').value = portalData.tentangImg.startsWith('data:') ? '' : portalData.tentangImg;
+    }
+
+    function handleImageUpload(event, key, targetArrayName = null, itemIdx = null) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = key.startsWith('logo') ? 260 : 820;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const keepAlpha = file.type === 'image/png' || file.type === 'image/webp';
+          const dataUrl = keepAlpha ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.85);
+
+          if (targetArrayName && itemIdx !== null) {
+            portalData[targetArrayName][itemIdx][key] = dataUrl;
+            if (targetArrayName === 'pillars') renderAdminPillars();
+            if (targetArrayName === 'customColumns') renderAdminCustomColumns();
+          } else {
+            portalData[key] = dataUrl;
+            syncMediaPreviews();
+          }
+          showToast('Gambar berhasil dimuat!');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyMediaUrl(key, url) {
+      portalData[key] = url.trim();
+      syncMediaPreviews();
+    }
+
+    function resetSingleMedia(key) {
+      portalData[key] = '';
+      syncMediaPreviews();
+      showToast('Visual dikembalikan ke bawaan.');
+    }
+
+    // Pillars CRUD
+    function renderAdminPillars() {
+      const wrap = document.getElementById('admin-pillars-container');
+      wrap.innerHTML = (portalData.pillars || []).map((p, idx) => `
+        <div class="p-4 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${escapeAttr(p.emoji)}" oninput="portalData.pillars[${idx}].emoji=this.value"
+              placeholder="✨" class="w-14 px-2.5 py-1 rounded-xl bg-white border border-[#111111]/15 text-center text-base" />
+            <button type="button" onclick="deletePilarItem(${idx})"
+              class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">Hapus Kolom</button>
+          </div>
+          <input type="text" value="${escapeAttr(p.title)}" oninput="portalData.pillars[${idx}].title=this.value"
+            placeholder="Nama Pilar" class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-sm font-bold" />
+          <textarea rows="2" oninput="portalData.pillars[${idx}].desc=this.value"
+            placeholder="Deskripsi pilar..." class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-xs">${escapeHtml(p.desc)}</textarea>
+          <div class="space-y-1.5 pt-1">
+            <label class="block text-[11px] font-bold text-[#52525B]">Foto Kartu (Opsional)</label>
+            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'photo', 'pillars', ${idx})"
+              class="block w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border file:border-[#111111]/15 file:bg-white file:font-bold cursor-pointer" />
+            <input type="url" value="${escapeAttr(p.photo && !p.photo.startsWith('data:') ? p.photo : '')}"
+              oninput="portalData.pillars[${idx}].photo=this.value"
+              placeholder="Atau URL foto kartu..." class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addPilarItem() {
+      portalData.pillars.push({
+        emoji: '🌟',
+        title: 'Pilar Baru',
+        desc: 'Tuliskan peran atau program kerja baru di sini.',
+        photo: ''
+      });
+      renderAdminPillars();
+    }
+
+    function deletePilarItem(idx) {
+      portalData.pillars.splice(idx, 1);
+      renderAdminPillars();
+    }
+
+    // Portals CRUD
+    function renderAdminPortals() {
+      const wrap = document.getElementById('admin-portals-container');
+      wrap.innerHTML = (portalData.portals || []).map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${escapeAttr(item.badge)}" oninput="portalData.portals[${idx}].badge=this.value"
+              placeholder="Label" class="px-2.5 py-1 rounded-xl bg-white border border-[#111111]/15 text-xs font-bold" />
+            <button type="button" onclick="deletePortalItem(${idx})"
+              class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">Hapus Kolom</button>
+          </div>
+          <input type="text" value="${escapeAttr(item.title)}" oninput="portalData.portals[${idx}].title=this.value"
+            placeholder="Judul Portal" class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-sm font-bold" />
+          <textarea rows="2" oninput="portalData.portals[${idx}].desc=this.value"
+            placeholder="Deskripsi..." class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-xs">${escapeHtml(item.desc)}</textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" value="${escapeAttr(item.cta)}" oninput="portalData.portals[${idx}].cta=this.value"
+              placeholder="Teks Tombol" class="px-3 py-1.5 rounded-xl bg-white border border-[#111111]/15 text-xs font-semibold" />
+            <input type="url" value="${escapeAttr(item.url)}" oninput="portalData.portals[${idx}].url=this.value"
+              placeholder="https://... (kosongkan jika belum ada)" class="px-3 py-1.5 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addPortalItem() {
+      portalData.portals.push({
+        badge: 'Info',
+        title: 'Portal Baru',
+        desc: 'Deskripsi singkat tautan portal MPK.',
+        cta: 'Buka Tautan',
+        url: ''
+      });
+      renderAdminPortals();
+    }
+
+    function deletePortalItem(idx) {
+      portalData.portals.splice(idx, 1);
+      renderAdminPortals();
+    }
+
+    // Custom Columns CRUD
+    function renderAdminCustomColumns() {
+      const wrap = document.getElementById('admin-custom-columns-container');
+      wrap.innerHTML = (portalData.customColumns || []).map((col, idx) => `
+        <div class="p-4 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${escapeAttr(col.tag)}" oninput="portalData.customColumns[${idx}].tag=this.value"
+              placeholder="Label Kolom" class="px-2.5 py-1 rounded-xl bg-white border border-[#111111]/15 text-xs font-bold" />
+            <button type="button" onclick="deleteCustomColumnItem(${idx})"
+              class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">Hapus Kolom</button>
+          </div>
+          <input type="text" value="${escapeAttr(col.title)}" oninput="portalData.customColumns[${idx}].title=this.value"
+            placeholder="Judul Kolom" class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-sm font-bold" />
+          <textarea rows="2" oninput="portalData.customColumns[${idx}].desc=this.value"
+            placeholder="Isi / deskripsi kolom..." class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-xs">${escapeHtml(col.desc)}</textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" value="${escapeAttr(col.cta)}" oninput="portalData.customColumns[${idx}].cta=this.value"
+              placeholder="Teks Tautan" class="px-3 py-1.5 rounded-xl bg-white border border-[#111111]/15 text-xs font-semibold" />
+            <input type="text" value="${escapeAttr(col.url)}" oninput="portalData.customColumns[${idx}].url=this.value"
+              placeholder="#aspirasi atau https://..." class="px-3 py-1.5 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+          </div>
+          <div class="space-y-1.5 pt-1">
+            <label class="block text-[11px] font-bold text-[#52525B]">Foto Kolom (Opsional)</label>
+            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'photo', 'customColumns', ${idx})"
+              class="block w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border file:border-[#111111]/15 file:bg-white file:font-bold cursor-pointer" />
+            <input type="url" value="${escapeAttr(col.photo && !col.photo.startsWith('data:') ? col.photo : '')}"
+              oninput="portalData.customColumns[${idx}].photo=this.value"
+              placeholder="Atau URL foto kolom..." class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addCustomColumnItem() {
+      portalData.customColumns.push({
+        tag: 'Kolom Baru',
+        title: 'Judul Kolom Tambahan',
+        desc: 'Tulis informasi, agenda, atau catatan komisi MPK di kolom baru ini.',
+        cta: 'Selengkapnya',
+        url: '#aspirasi',
+        photo: ''
+      });
+      renderAdminCustomColumns();
+    }
+
+    function deleteCustomColumnItem(idx) {
+      portalData.customColumns.splice(idx, 1);
+      renderAdminCustomColumns();
+    }
+
+    // Admin Aspirations Management
+    function renderAdminAspirations() {
+      const arr = portalData.aspirations || [];
+      document.getElementById('admin-asp-badge').textContent = `${arr.length} Aspirasi`;
+      const container = document.getElementById('admin-aspirasi-container');
+
+      if (arr.length === 0) {
+        container.innerHTML = `<p class="text-xs text-[#52525B] py-3">Belum ada aspirasi masuk.</p>`;
+        return;
+      }
+
+      container.innerHTML = arr.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-[#FFF8F1] border border-[#111111]/12 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-extrabold text-[#111111]">${escapeHtml(item.sender)}</span>
+              <span class="text-[#52525B]">• ${escapeHtml(item.kelas)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#FACC15]/35 text-[#111111] text-[11px] font-bold">
+                ${escapeHtml(item.category)}
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <select onchange="updateAspStatus(${idx}, this.value)"
+                class="px-2.5 py-1 rounded-xl bg-white border border-[#111111]/20 text-xs font-bold">
+                <option value="Menunggu" ${item.status === 'Menunggu' ? 'selected' : ''}>Menunggu</option>
+                <option value="Diproses" ${item.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
+                <option value="Ditindaklanjuti" ${item.status === 'Ditindaklanjuti' ? 'selected' : ''}>Ditindaklanjuti</option>
+              </select>
+              <button type="button" onclick="removeAspItem(${idx})"
+                class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 cursor-pointer">
+                Hapus
+              </button>
+            </div>
+          </div>
+
+          <p class="text-sm text-[#111111]">${escapeHtml(item.message)}</p>
+
+          <input type="text" value="${escapeAttr(item.response || '')}"
+            oninput="portalData.aspirations[${idx}].response=this.value"
+            placeholder="Tulis tanggapan resmi MPK (opsional)..."
+            class="w-full px-3 py-2 rounded-xl bg-white border border-[#111111]/15 text-xs" />
+        </div>
+      `).join('');
+    }
+
+    function updateAspStatus(idx, status) {
+      portalData.aspirations[idx].status = status;
+      persistPortalStorage();
+      showToast(`Status diubah ke "${status}".`);
+    }
+
+    function removeAspItem(idx) {
+      portalData.aspirations.splice(idx, 1);
+      persistPortalStorage();
+      renderAdminAspirations();
+      showToast('Aspirasi dihapus.');
+    }
+
+    function saveAllAdminChanges() {
+      portalData.brandName = document.getElementById('adm-brand-name').value.trim();
+      portalData.brandSub = document.getElementById('adm-brand-sub').value.trim();
+      portalData.statusPill = document.getElementById('adm-status-pill').value.trim();
+      portalData.heroBadge = document.getElementById('adm-hero-badge').value.trim();
+      portalData.heroIg = document.getElementById('adm-hero-ig').value.trim();
+      portalData.heroTitleTop = document.getElementById('adm-hero-top').value.trim();
+      portalData.heroTitleAccent = document.getElementById('adm-hero-accent').value.trim();
+      portalData.heroTitleEnd = document.getElementById('adm-hero-end').value.trim();
+      portalData.ctaPrimary = document.getElementById('adm-cta-primary').value.trim();
+      portalData.ctaSecondary = document.getElementById('adm-cta-secondary').value.trim();
+      portalData.hl1 = document.getElementById('adm-hl-1').value.trim();
+      portalData.hl2 = document.getElementById('adm-hl-2').value.trim();
+      portalData.hl3 = document.getElementById('adm-hl-3').value.trim();
+      portalData.heroMission = document.getElementById('adm-hero-mission').value.trim();
+
+      portalData.mascot1Name = document.getElementById('adm-m1-name').value.trim() || 'Maskot 1';
+      portalData.mascot1Role = document.getElementById('adm-m1-role').value.trim();
+      portalData.mascot1Quote = document.getElementById('adm-m1-quote').value.trim();
+      portalData.mascot2Name = document.getElementById('adm-m2-name').value.trim() || 'Maskot 2';
+      portalData.mascot2Role = document.getElementById('adm-m2-role').value.trim();
+      portalData.mascot2Quote = document.getElementById('adm-m2-quote').value.trim();
+      portalData.mascotGreeting = document.getElementById('adm-mascot-greet').value.trim();
+      portalData.mascotQuotes = document.getElementById('adm-mascot-quotes').value
+        .split('\n').map(s => s.trim()).filter(Boolean);
+
+      portalData.stat1Num = document.getElementById('adm-stat1-num').value.trim();
+      portalData.stat1Lbl = document.getElementById('adm-stat1-lbl').value.trim();
+      portalData.stat2Num = document.getElementById('adm-stat2-num').value.trim();
+      portalData.stat2Lbl = document.getElementById('adm-stat2-lbl').value.trim();
+      portalData.stat3Num = document.getElementById('adm-stat3-num').value.trim();
+      portalData.stat3Lbl = document.getElementById('adm-stat3-lbl').value.trim();
+
+      portalData.marqueeItems = document.getElementById('adm-marquee-list').value
+        .split('\n').map(s => s.trim()).filter(Boolean);
+
+      portalData.tentangKicker = document.getElementById('adm-tentang-kicker').value.trim();
+      portalData.tentangCaption = document.getElementById('adm-tentang-cap').value.trim();
+      portalData.tentangBadge = document.getElementById('adm-tentang-badge').value.trim();
+      portalData.tentangHeading = document.getElementById('adm-tentang-heading').value.trim();
+      portalData.tentangNarrative = document.getElementById('adm-tentang-narrative').value.trim();
+
+      portalData.pilarKicker = document.getElementById('adm-pilar-kicker').value.trim();
+      portalData.pilarTitle = document.getElementById('adm-pilar-title').value.trim();
+      portalData.pilarSubtitle = document.getElementById('adm-pilar-sub').value.trim();
+
+      portalData.portalKicker = document.getElementById('adm-portal-kicker').value.trim();
+      portalData.portalTitle = document.getElementById('adm-portal-title').value.trim();
+      portalData.portalSubtitle = document.getElementById('adm-portal-sub').value.trim();
+
+      portalData.customColKicker = document.getElementById('adm-custom-kicker').value.trim();
+      portalData.customColTitle = document.getElementById('adm-custom-title').value.trim();
+      portalData.customColSubtitle = document.getElementById('adm-custom-sub').value.trim();
+
+      portalData.footerTitle = document.getElementById('adm-ftr-title').value.trim();
+      portalData.footerSub = document.getElementById('adm-ftr-sub').value.trim();
+      portalData.footerAddress = document.getElementById('adm-ftr-address').value.trim();
+      portalData.footerTag = document.getElementById('adm-ftr-tag').value.trim();
+      portalData.footerCredit = document.getElementById('adm-ftr-credit').value.trim();
+
+      persistPortalStorage();
+      renderPublicPortal();
+      showToast('Semua perubahan berhasil disimpan!');
+    }
+
+    function changeAdminEmail() {
+      const nextEmail = document.getElementById('adm-new-email').value.trim();
+      if (!nextEmail || !nextEmail.includes('@')) {
+        showToast('Masukkan alamat email yang valid.');
+        return;
+      }
+      adminAuth.email = nextEmail;
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(adminAuth));
+      document.getElementById('admin-email-indicator').textContent = nextEmail;
+      document.getElementById('adm-current-email').textContent = nextEmail;
+      document.getElementById('adm-new-email').value = '';
+      showToast('Email admin berhasil diperbarui!');
+    }
+
+    function changeAdminPassword() {
+      const oldP = document.getElementById('adm-old-pass').value;
+      const newP = document.getElementById('adm-new-pass').value;
+      const confP = document.getElementById('adm-confirm-pass').value;
+
+      if (oldP !== adminAuth.password) {
+        showToast('Password saat ini tidak sesuai.');
+        return;
+      }
+      if (newP.length < 8) {
+        showToast('Password baru minimal 8 karakter.');
+        return;
+      }
+      if (newP !== confP) {
+        showToast('Konfirmasi password tidak cocok.');
+        return;
+      }
+
+      adminAuth.password = newP;
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(adminAuth));
+      document.getElementById('adm-old-pass').value = '';
+      document.getElementById('adm-new-pass').value = '';
+      document.getElementById('adm-confirm-pass').value = '';
+      showToast('Password admin berhasil diperbarui!');
+    }
+
+    function exportStandaloneHtml() {
+      saveAllAdminChanges();
+      const embedScript = `<script id="exported-mpk-state">window.__EXPORTED_PORTAL_DATA__ = ${JSON.stringify(portalData)}; window.__EXPORTED_PORTAL_AUTH__ = ${JSON.stringify(adminAuth)};<\/script>`;
+      let htmlOut = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      htmlOut = htmlOut.replace('</body>', `${embedScript}\n</body>`);
+
+      const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'mpk-hub.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('File mpk-hub.html berhasil diekspor!');
+    }
+
+    if (window.__EXPORTED_PORTAL_DATA__) {
+      portalData = { ...DEFAULT_PORTAL_DATA, ...window.__EXPORTED_PORTAL_DATA__ };
+      persistPortalStorage();
+    }
+    if (window.__EXPORTED_PORTAL_AUTH__) {
+      adminAuth = { ...DEFAULT_ADMIN_AUTH, ...window.__EXPORTED_PORTAL_AUTH__ };
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(adminAuth));
+    }
+
+    // =========================================================================
+    // TOAST & SANITIZATION HELPERS
+    // =========================================================================
+    function showToast(msg) {
+      const box = document.getElementById('youth-toast');
+      document.getElementById('youth-toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
